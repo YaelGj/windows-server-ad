@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des TP</title>
+<style>
+/* Charte v4, mêmes couleurs que kit/supports-pdf/charte.css */
+:root {
+  --encre: #2B2B2B; --fond: #FAF9F6; --marine: #1E2A44; --panneau: #F0EEE6;
+  --ardoise: #4A6A84; --rouille: #AD4F0E; --orange: #D97F35; --gris: #5C6168; --trait: #DDD9CE;
+  --titre: Cambria, Georgia, serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.5 Calibri, "Segoe UI", sans-serif; }
+h1, h2, h3 { font-family: var(--titre); color: var(--marine); line-height: 1.2; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 2px; }
+code { font: .9em Consolas, "Cascadia Mono", monospace; background: var(--panneau); padding: 1px 4px; border-radius: 3px; }
+
+.haut { background: var(--marine); color: #fff; border-top: 5px solid var(--orange); padding: 14px 28px 0; }
+.haut-ligne { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.haut strong { font: 700 21px var(--titre); }
+#dossier { background: none; border: 1px solid #ffffff80; color: #fff; border-radius: 6px; padding: 6px 14px; }
+#dossier.ouvert { border-color: transparent; }
+#onglets-tp { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
+#onglets-tp button { background: #ffffff1a; color: #fff; border: 0; border-radius: 6px 6px 0 0; padding: 8px 18px; }
+#onglets-tp button[aria-current=true] { background: var(--fond); color: var(--marine); font-weight: 700; }
+
+main { max-width: 1500px; margin: 0 auto; padding: 24px 28px 60px; }
+.intro { max-width: 900px; margin-bottom: 20px; }
+.intro h1 { font-size: 32px; margin: 0 0 6px; }
+.duree { color: var(--gris); font-size: 15px; white-space: nowrap; }
+.avant { border-left: 4px solid var(--ardoise); background: var(--panneau); padding: 10px 16px; }
+.avant ul { margin: 0; padding-left: 18px; }
+
+#accueil { background: #fff; border: 2px solid var(--orange); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; max-width: 900px; }
+#accueil h2 { margin: 0 0 8px; font-size: 22px; }
+.principal { background: var(--marine); color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; font-weight: 600; }
+.principal:hover { background: var(--ardoise); }
+.principal:disabled { background: var(--gris); cursor: default; }
+#alerte { background: #FBEDE3; border-left: 4px solid var(--rouille); padding: 10px 16px; margin-bottom: 18px; }
+
+.atelier { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .atelier { grid-template-columns: minmax(0, 1fr); } }
+/* les consignes restent à l'écran pendant que l'élève descend dans ses réponses */
+@media (min-width: 1001px) { .colonne { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 8px 6px 8px 0; } }
+.barre { height: 8px; border-radius: 4px; background: var(--trait); overflow: hidden; margin: 6px 0 14px; }
+.barre div { height: 100%; width: 0; background: var(--orange); transition: width .3s; }
+.etape { background: #fff; border: 1px solid var(--trait); border-radius: 8px; margin-bottom: 10px; }
+.etape.courante { border-color: var(--orange); box-shadow: 0 2px 10px #1e2a441a; }
+.etape > button { display: flex; gap: 12px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 12px 16px; }
+.etape > button b { flex: 1; font: 700 17px/1.25 var(--titre); color: var(--marine); }
+.puce { color: var(--rouille); font-weight: 700; }
+.faite .puce { color: var(--ardoise); }
+.corps { padding: 0 16px 14px; }
+.corps ol { margin: 0 0 12px; padding-left: 22px; }
+.corps li { margin-bottom: 6px; }
+.corps details { background: var(--panneau); border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+.voir { border-left: 4px solid var(--orange); padding: 2px 12px; margin-bottom: 12px; }
+.voir b { color: var(--rouille); display: block; }
+.fait { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.fait input { width: 20px; height: 20px; accent-color: var(--marine); }
+
+.papier { background: #fff; border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+#onglets-doc { display: flex; flex-wrap: wrap; background: var(--panneau); border-bottom: 1px solid var(--trait); }
+#onglets-doc button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 16px; }
+#onglets-doc button[aria-current=true] { background: #fff; border-color: var(--orange); font-weight: 700; }
+#onglets-doc small { color: var(--gris); font-weight: 400; }
+.doc { padding: 18px 24px 24px; overflow-x: auto; }
+.doc h1 { font-size: 25px; margin: 0 0 12px; }
+.doc h2 { font-size: 19px; border-bottom: 1px solid var(--trait); padding-bottom: 4px; margin: 24px 0 10px; }
+.doc table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+.doc th { background: var(--marine); color: #fff; text-align: left; padding: 7px 10px; font-size: 14.5px; }
+.doc td { border-bottom: 1px solid var(--trait); padding: 6px 8px; vertical-align: top; min-width: 90px; }
+.doc pre { background: var(--panneau); padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.champ { width: 100%; border: 1px solid #A9A595; border-radius: 5px; background: #fff; padding: 6px 8px; resize: none; field-sizing: content; min-height: 36px; display: block; }
+td .champ { min-width: 80px; }
+.phrase { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 10px; }
+.phrase .champ { flex: 1 1 220px; }
+.champ.active { border-color: var(--orange); background: #FFF9F3; }
+.champ:disabled { background: var(--panneau); border-style: dashed; cursor: not-allowed; }
+.pied-doc { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-top: 1px solid var(--trait); padding: 10px 24px; background: var(--fond); color: var(--gris); }
+.pied-doc .etat { flex: 1; }
+.discret { background: none; border: 1px solid var(--ardoise); color: var(--ardoise); border-radius: 6px; padding: 5px 12px; }
+
+.bloc { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: 16px 24px; margin-top: 20px; }
+.bloc h2 { margin: 0 0 6px; font-size: 21px; }
+.bloc pre { background: var(--marine); color: #fff; border-radius: 6px; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.6 Consolas, monospace; }
+.points { list-style: none; margin: 10px 0; padding: 0; }
+.points li { border-left: 4px solid var(--ardoise); padding: 3px 10px; margin-bottom: 4px; }
+.points .revoir { border-color: var(--rouille); background: #FBEDE3; }
+.revoir b, .drapeau { color: var(--rouille); }
+.drapeau { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ok b { color: var(--ardoise); }
+footer { text-align: center; color: var(--gris); padding: 0 0 24px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="haut-ligne"><strong id="titre-module"></strong><button id="dossier">Ouvrir mon dossier</button></div>
+  <nav id="onglets-tp" aria-label="Choisir un TP"></nav>
+</header>
+<main>
+  <div id="alerte" role="alert" hidden></div>
+  <section id="accueil">
+    <h2>Ouvrez d'abord le dossier de votre dépôt</h2>
+    <p id="accueil-texte">Choisissez le dossier que vous avez cloné sur votre PC. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.</p>
+    <button class="principal" id="ouvrir">Choisir le dossier</button>
+    <button class="discret" id="autre" hidden>Choisir un autre dossier</button>
+  </section>
+  <div class="intro" id="intro"></div>
+  <div class="atelier">
+    <section class="colonne" aria-label="Étapes du TP"><div id="avancement"></div><div class="barre"><div id="barre"></div></div><div id="etapes"></div></section>
+    <div>
+      <section class="papier" aria-label="Documents du TP">
+        <nav id="onglets-doc" aria-label="Choisir un document"></nav>
+        <div class="doc" id="doc"></div>
+        <div class="pied-doc" id="pied-doc"><span class="etat" id="etat" role="status"></span><button class="discret" id="vider">Laisser vides les champs restants</button></div>
+      </section>
+      <section class="bloc" id="verifier" hidden>
+        <h2>Vérifier le TP</h2>
+        <p>Sur <span id="machine"></span>, ouvrez PowerShell en administrateur, lancez la vérification, puis revenez sur cette page : le résultat s'affiche ici.</p>
+        <pre id="commande-verif"></pre>
+        <button class="principal" data-copier="commande-verif">Copier la commande</button>
+        <div id="resultat" role="status"></div>
+      </section>
+      <section class="bloc" id="rendre">
+        <h2>Rendre le TP</h2>
+        <p>Tant que vous n'avez pas envoyé vos fichiers sur GitHub, <strong>rien n'est rendu</strong>. <span id="ou-taper">Ouvrez un terminal dans le dossier de votre dépôt et tapez ces commandes.</span></p>
+        <p id="manque"></p>
+        <pre id="commandes"></pre>
+        <button class="principal" data-copier="commandes">Copier les commandes</button>
+        <p>Allez ensuite sur la page GitHub de votre dépôt et vérifiez que vos réponses s'y trouvent.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Yaël Grosjean — yael.grosjean@protonmail.com</footer>
+<script>
+const D = {"module": "WindowsServerAD", "titre": "Windows Server, Active Directory, PowerShell", "verifier": {"machine": "GA-DC01", "dossier": "C:\\depot", "script": "verifier.ps1"}, "tps": [{"id": "TP1", "titre": "Le premier contrôleur de domaine", "duree": 90, "debrief": false, "cas": "GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous créez la forêt grandarome.internal.", "avant": [], "etapes": [{"id": "TP1.1", "titre": "Installer VirtualBox et créer le réseau du lab", "bonus": false, "duree": 10, "consigne": ["Installez VirtualBox, puis créez le réseau NAT `lab-grandarome` en 10.10.10.0/24, DHCP désactivé."], "indice": "Aide-mémoire, ligne « Créer un réseau NAT sans DHCP ».", "voir": "le réseau dans le Gestionnaire de réseau de VirtualBox, onglet Réseaux NAT"}, {"id": "TP1.2", "titre": "Créer la VM du serveur et installer Windows Server", "bonus": false, "duree": 30, "consigne": ["Créez la VM GA-DC01 avec 4 Go de RAM (2 Go si votre PC a 8 Go), 2 processeurs, un disque dynamique de 50 Go et la carte réseau sur `lab-grandarome`.", "Téléchargez l'ISO de Windows Server 2025 en français (https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025) et installez l'édition « Standard Evaluation (expérience de bureau) ».", "Notez à part le mot de passe de l'administrateur local : il devient celui du domaine.", "Installez les Additions invité et activez le presse-papiers partagé, pour copier un texte entre votre PC et la VM."], "indice": "Aide-mémoire, lignes « Créer une VM » et « Installer les Additions invité ».", "voir": "le Gestionnaire de serveur ouvert au premier démarrage, et un texte copié sur votre PC qui se colle dans la VM"}, {"id": "TP1.3", "titre": "Donner une adresse fixe et un nom au serveur", "bonus": false, "duree": 10, "consigne": ["Dans le Gestionnaire de serveur, Serveur local, donnez au serveur l'adresse 10.10.10.10/24, la passerelle 10.10.10.1 et le DNS 127.0.0.1.", "Au même endroit, donnez-lui le nom GA-DC01, puis redémarrez."], "indice": "Slide 12.", "voir": "`ipconfig /all` affiche ces valeurs et le nom d'hôte GA-DC01"}, {"id": "TP1.4", "titre": "Installer le rôle AD DS", "bonus": false, "duree": 10, "consigne": ["Prédisez : quelle nouvelle console va apparaître dans le menu Outils du Gestionnaire de serveur ?", "Ajoutez le rôle « Services AD DS » avec ses outils de gestion."], "indice": "Slides 8 et 9.", "voir": "un drapeau jaune dans le Gestionnaire de serveur, qui propose la promotion ; « Utilisateurs et ordinateurs Active Directory » dans le menu Outils"}, {"id": "TP1.5", "titre": "Promouvoir le serveur en contrôleur de domaine", "bonus": false, "duree": 15, "consigne": ["Créez une nouvelle forêt `grandarome.internal`, nom NetBIOS `GRANDAROME`. Notez à part le mot de passe DSRM.", "L'avertissement sur la délégation DNS est normal dans ce lab, continuez.", "Après le redémarrage, ouvrez une session `GRANDAROME\\Administrateur` et lancez la commande `nslookup` ci-dessous. « UnKnown » à la ligne du serveur est normal avant le TP2."], "indice": "Slides 11 et 12.", "voir": "`nslookup -type=SRV _ldap._tcp.dc._msdcs.grandarome.internal` répond avec GA-DC01.grandarome.internal"}, {"id": "TP1.6", "titre": "Prendre un instantané « DC promu »", "bonus": false, "duree": 5, "consigne": ["Prenez un instantané de GA-DC01 nommé « DC promu », pour revenir à un domaine propre si un TP le casse."], "indice": "Aide-mémoire, ligne « Prendre un instantané ».", "voir": "« DC promu » dans la liste des instantanés de la VM"}, {"id": "TP1.7", "titre": "Noter le rendu dans GitHub", "bonus": false, "duree": 10, "consigne": ["Sur votre PC, ouvrez votre dépôt dans le navigateur, remplissez TP1/rendu.md avec l'icône crayon, puis « Commit changes » avec le message `TP1`.", "La vérification du TP1 se fait au TP2, quand Git est installé sur GA-DC01."], "indice": "Aide-mémoire, ligne « Modifier un fichier sur GitHub ».", "voir": "votre rendu.md rempli sur la page de votre dépôt"}, {"id": "TP1.B1", "titre": "Une VM Server Core", "bonus": true, "duree": null, "consigne": ["Créez une VM GA-CORE01 sans expérience de bureau (2 Go de RAM, disque de 32 Go, carte sur `lab-grandarome`) : lors de l'installation, choisissez l'édition sans « expérience de bureau ». Ouvrez `sconfig`, puis listez les rôles avec `Get-WindowsFeature -Name AD*`."], "indice": "", "voir": ""}, {"id": "TP1.B2", "titre": "Git à l'avance", "bonus": true, "duree": null, "consigne": ["Installez déjà Git pour Windows dans GA-DC01 (git-scm.com) : vous gagnerez du temps au TP2."], "indice": "", "voir": ""}, {"id": "TP1.B3", "titre": "La VM du poste à l'avance", "bonus": true, "duree": null, "consigne": ["Créez la VM GA-PC01 et lancez l'installation de Windows 11 (4 Go de RAM, disque de 64 Go, EFI et TPM 2.0) : vous gagnerez du temps au TP2."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP1/rendu.md", "texte": "# TP1 — Le premier contrôleur de domaine\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP1.2 Créer la VM du serveur et installer Windows Server\n\nLa RAM et le disque de votre VM, et pourquoi ce choix :\n\nTODO\u0028TP1.2-a)\n\n\n## TP1.4 Installer le rôle AD DS\n\nQuelle nouvelle console apparaît dans le menu Outils ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP1.4-a)\n\n\n## Question\n\nÀ quoi sert un contrôleur de domaine ? Une ou deux phrases.\n\nTODO\u0028TP1.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP1.B1)\n"}], "controle": "TP1/controle.txt", "vidable": false, "donnees": []}, {"id": "TP2", "titre": "Le réseau du domaine", "duree": 115, "debrief": false, "cas": "Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque poste a besoin d'une adresse saisie à la main. GA-DC01 prend en charge les noms (DNS) et distribue les adresses (DHCP) ; le poste GA-PC01 les reçoit puis rejoint le domaine.", "avant": [], "etapes": [{"id": "TP2.1", "titre": "Ajouter un redirecteur", "bonus": false, "duree": 10, "consigne": ["Sur GA-DC01, ajoutez 10.10.10.1 comme redirecteur du serveur DNS : sans lui, le serveur ne trouve aucun nom d'Internet.", "Testez avec `nslookup microsoft.com`. Sans réponse, prenez à la place le serveur DNS de votre PC hôte (`ipconfig /all`, ligne « Serveurs DNS ») avec `Set-DnsServerForwarder -IPAddress \u003cadresse>`."], "indice": "Slide 16 ; aide-mémoire, ligne « Ajouter un redirecteur ».", "voir": "10.10.10.1 (ou le DNS de votre PC hôte) dans la sortie de `Get-DnsServerForwarder`, et une adresse pour microsoft.com"}, {"id": "TP2.2", "titre": "Lancer l'installation du poste, installer Git et cloner son dépôt", "bonus": false, "duree": 20, "consigne": ["Créez la VM GA-PC01 (4 Go de RAM, disque de 64 Go, carte sur `lab-grandarome`) et lancez l'installation de Windows 11 Entreprise en français (https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise). Si elle attend le réseau ou un compte, laissez-la : vous la finirez à l'étape 6.", "Sur un PC de 8 Go, fermez les autres applications.", "Sur GA-DC01, installez Git pour Windows (git-scm.com), donnez-lui votre nom et votre adresse, puis clonez votre dépôt dans `C:\\depot`. Ouvrez `C:\\depot\\guide-tp.html` avec Edge et choisissez le dossier `C:\\depot` : cette page vous guide et remplit vos rendu.md.", "Dans PowerShell en administrateur, tapez `cd C:\\depot`, puis `.\\verifier.ps1 1`. Corrigez ce qui est « À REVOIR », relancez, puis faites commit et push avec le message `TP1`."], "indice": "Aide-mémoire, lignes « Installer Windows 11 dans une VM », « Configurer Git », « Cloner », « Commit », « Push » et « Récupérer les changements ».", "voir": "l'installation de Windows 11 qui tourne, et le fichier TP1/controle.txt sur la page GitHub de votre dépôt"}, {"id": "TP2.3", "titre": "Créer la zone inversée et le PTR du serveur", "bonus": false, "duree": 15, "consigne": ["Créez en PowerShell la zone inversée du réseau 10.10.10.0/24, intégrée à Active Directory.", "Ajoutez le PTR de GA-DC01 : son enregistrement A existe déjà."], "indice": "Slides 15 et 16 ; aide-mémoire, lignes « Créer une zone inversée » et « Ajouter un PTR ».", "voir": "`nslookup 10.10.10.10` répond avec le nom GA-DC01"}, {"id": "TP2.4", "titre": "Installer et autoriser le DHCP en PowerShell", "bonus": false, "duree": 15, "consigne": ["Installez le rôle DHCP avec ses outils de gestion, puis autorisez GA-DC01 dans Active Directory."], "indice": "Slide 20 ; aide-mémoire, ligne « Installer et autoriser le DHCP ».", "voir": "le serveur dans la liste des serveurs DHCP autorisés de la console DHCP (clic droit sur DHCP, Gérer les serveurs autorisés)"}, {"id": "TP2.5", "titre": "Créer l'étendue, l'exclusion et les options", "bonus": false, "duree": 20, "consigne": ["Créez l'étendue du tableau de rendu.md, puis sa plage d'exclusion, puis ses trois options (une seule commande suffit pour les trois)."], "indice": "Slides 18 et 20 ; aide-mémoire, lignes « Créer une étendue », « Exclure des adresses » et « Régler les options ».", "voir": "l'étendue active dans la console DHCP, avec sa plage d'exclusion et ses trois options"}, {"id": "TP2.6", "titre": "Installer le poste client et lui réserver son adresse", "bonus": false, "duree": 25, "consigne": ["Terminez l'installation de GA-PC01 avec un compte local, en laissant la carte réseau en configuration automatique.", "Prédisez : le poste peut-il recevoir une adresse de la plage d'exclusion ? Vérifiez avec `ipconfig /all`.", "Notez l'adresse physique (MAC) de la carte. Sur GA-DC01, réservez au poste l'adresse donnée dans rendu.md. Sur GA-PC01, lancez `ipconfig /release`, puis `ipconfig /renew`."], "indice": "Slides 20 et 21 ; aide-mémoire, lignes « Réserver une adresse » et « Windows 11 bloqué au réseau ».", "voir": "dans `ipconfig /all`, l'adresse réservée, 10.10.10.10 comme serveur DHCP et comme serveur DNS"}, {"id": "TP2.7", "titre": "Joindre le poste au domaine", "bonus": false, "duree": 10, "consigne": ["Renommez le poste GA-PC01 et redémarrez, puis joignez-le à grandarome.internal avec le compte Administrateur du domaine."], "indice": "Slide 21 ; aide-mémoire, ligne « Renommer un poste ».", "voir": "l'objet GA-PC01 dans le conteneur Computers de la console « Utilisateurs et ordinateurs Active Directory »"}, {"id": "TP2.B1", "titre": "Les baux", "bonus": true, "duree": null, "consigne": ["Listez les baux de l'étendue avec `Get-DhcpServerv4Lease` : combien de baux voyez-vous, et lequel porte l'adresse réservée ?"], "indice": "", "voir": ""}, {"id": "TP2.B2", "titre": "Un enregistrement A et son PTR", "bonus": true, "duree": null, "consigne": ["Ajoutez un enregistrement A `imprimante` à 10.10.10.60 avec son PTR en une seule commande (`-CreatePtr`), puis interrogez l'adresse avec `nslookup`."], "indice": "", "voir": ""}, {"id": "TP2.B3", "titre": "Le DHCP dans la console", "bonus": true, "duree": null, "consigne": ["Ouvrez la console DHCP et retrouvez l'étendue, la plage d'exclusion, la réservation et les trois options de vos commandes."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP2/rendu.md", "texte": "# TP2 — Le réseau du domaine\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## Données\n\nValeurs du lab à utiliser pour le DHCP de GA-DC01 :\n\n| réglage | valeur |\n|---|---|\n| nom de l'étendue | Lab-GrandArome |\n| plage distribuée | 10.10.10.100 à 10.10.10.199 |\n| masque | 255.255.255.0 |\n| plage d'exclusion | 10.10.10.100 à 10.10.10.104 |\n| option 003, routeur | 10.10.10.1 |\n| option 006, serveur DNS | 10.10.10.10 |\n| option 015, nom de domaine DNS | grandarome.internal |\n| adresse réservée à GA-PC01 | 10.10.10.120 |\n\n\n## TP2.6 Installer le poste client et lui réserver son adresse\n\nLe poste peut-il recevoir une adresse de la plage d'exclusion ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP2.6-a)\n\n\n## Question\n\nÀ quoi sert une réservation DHCP ? Une ou deux phrases.\n\nTODO\u0028TP2.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP2.B1)\n"}], "controle": "TP2/controle.txt", "vidable": false, "donnees": []}, {"id": "TP3", "titre": "Les comptes des saisonniers", "duree": 90, "debrief": false, "cas": "Trois premiers saisonniers arrivent. Vous préparez l'arborescence d'OU, leurs comptes et leurs groupes, et vous retrouvez les dégâts de Léo.", "avant": [], "etapes": [{"id": "TP3.1", "titre": "Créer les OU et y ranger le poste", "bonus": false, "duree": 15, "consigne": ["Créez l'OU GrandArome, et dessous Saisonniers (avec Cueillette, Tri, Sechage), Groupes et Postes.", "Déplacez GA-PC01 de Computers dans Postes.", "Écrivez dans rendu.md à quoi sert chacune des trois OU sous GrandArome."], "indice": "Slide 25 ; aide-mémoire, lignes « Créer une OU » et « Déplacer un objet ».", "voir": "l'arborescence dans la console et GA-PC01 dans Postes"}, {"id": "TP3.2", "titre": "Créer les comptes des saisonniers", "bonus": false, "duree": 15, "consigne": ["Créez les trois saisonniers de rendu.md dans l'OU de leur équipe, avec un mot de passe initial différent pour chacun et le changement obligatoire."], "indice": "Slides 24 et 27 ; aide-mémoire, ligne « Créer un compte ».", "voir": "les trois comptes dans l'OU de leur équipe"}, {"id": "TP3.3", "titre": "Créer les groupes et y ranger les comptes", "bonus": false, "duree": 15, "consigne": ["Créez dans l'OU Groupes les groupes globaux de sécurité GG_Cueillette, GG_Tri et GG_Sechage, puis mettez chaque saisonnier dans celui de son équipe."], "indice": "Slides 26 et 27 ; aide-mémoire, lignes « Créer un groupe » et « Ajouter ou retirer un membre ».", "voir": "dans l'onglet « Membre de » de chaque saisonnier, son groupe d'équipe et « Utilisateurs du domaine »"}, {"id": "TP3.4", "titre": "Recréer les comptes de Léo avec le script fourni", "bonus": false, "duree": 10, "consigne": ["Sur GA-DC01, dans PowerShell en administrateur, tapez `cd C:\\depot\\TP3`, puis `.\\saison-precedente.ps1`."], "indice": "Aide-mémoire, ligne « Verbe-Nom ».", "voir": "l'OU SaisonPrecedente sous GrandArome, avec sept comptes"}, {"id": "TP3.5", "titre": "Retrouver les erreurs de Léo", "bonus": false, "duree": 20, "consigne": ["Relisez les premières lignes du script et ouvrez « Admins du domaine ». Écrivez dans rendu.md ce qui est dangereux.", "Retirez du groupe tous les comptes sauf Administrateur.", "Sur chaque compte de Léo, cochez le changement de mot de passe obligatoire. Ne désactivez aucun compte : c'est le travail du TP10."], "indice": "Slide 26 ; aide-mémoire, ligne « Ajouter ou retirer un membre ».", "voir": "« Admins du domaine » ne contient plus que Administrateur"}, {"id": "TP3.6", "titre": "Ouvrir une session de saisonnier sur le poste", "bonus": false, "duree": 15, "consigne": ["Prédisez : le groupe d'équipe d'un saisonnier apparaît-il dans la liste de `whoami /groups` ?", "Sur GA-PC01, ouvrez une session avec l'un des trois saisonniers, changez le mot de passe demandé, puis tapez la commande."], "indice": "Slides 26 et 32 ; aide-mémoire, ligne « whoami /groups ».", "voir": "`grandarome\\\u003clogin>` et votre groupe GG_ dans la liste"}, {"id": "TP3.B1", "titre": "Un groupe de distribution", "bonus": true, "duree": null, "consigne": ["Créez un groupe de distribution « Saisonniers-Infos » ; essayez de lui donner un droit sur un dossier au TP4 : que propose la fenêtre ?"], "indice": "", "voir": ""}, {"id": "TP3.B2", "titre": "Déléguer la réinitialisation des mots de passe", "bonus": true, "duree": null, "consigne": ["Déléguez à un groupe GG_RH la réinitialisation des mots de passe de l'OU Saisonniers (clic droit, Délégation de contrôle)."], "indice": "", "voir": ""}, {"id": "TP3.B3", "titre": "La corbeille Active Directory", "bonus": true, "duree": null, "consigne": ["Activez la corbeille Active Directory (Centre d'administration Active Directory) ; supprimez puis restaurez un compte de test."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP3/rendu.md", "texte": "# TP3 — Les comptes des saisonniers\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## Données\n\nConvention de nom : login = prénom.nom en minuscules, sans espace. L'UPN est le login suivi de @grandarome.internal.\n\n*Exemple (compte à ne pas créer) : Inès Roche, équipe Cueillette → login ines.roche → UPN ines.roche@grandarome.internal → OU Saisonniers/Cueillette → groupe GG_Cueillette.*\n\n| prénom | nom | équipe |\n|---|---|---|\n| Camille | Bonnet | Cueillette |\n| Mathis | Lefort | Tri |\n| Alice | Vidal | Sechage |\n\n\n## TP3.1 Créer les OU et y ranger le poste\n\nÀ quoi sert chaque OU ? Une ligne pour Saisonniers, une pour Groupes, une pour Postes.\n\nTODO\u0028TP3.1-b)\n\n\n## TP3.5 Retrouver les erreurs de Léo\n\nQu'est-ce qui est dangereux dans les comptes de Léo ?\n\nTODO\u0028TP3.5-a)\n\n\n## TP3.6 Ouvrir une session de saisonnier sur le poste\n\nLe groupe d'équipe apparaît-il dans `whoami /groups` ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP3.6-b)\n\n\n## Question\n\nÀ quoi sert un groupe de sécurité ? Une ou deux phrases.\n\nTODO\u0028TP3.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP3.B1)\n"}], "controle": "TP3/controle.txt", "vidable": false, "donnees": [{"chemin": "TP3/saison-precedente.ps1", "texte": "# Recrée les comptes de la saison précédente, tels que Léo les avait créés.\n# Les défauts sont voulus : même mot de passe pour tous, tous dans « Admins du domaine ».\n# Aucun mot de passe n'est écrit dans ce fichier : il est tiré au hasard à chaque lancement.\nImport-Module ActiveDirectory\n$racine = (Get-ADDomain).DistinguishedName\n$ouRacine = \"OU=GrandArome,$racine\"\nif (-not (Get-ADOrganizationalUnit -Filter \"Name -eq 'SaisonPrecedente'\")) {\n    New-ADOrganizationalUnit -Name 'SaisonPrecedente' -Path $ouRacine\n}\n$ouSaison = \"OU=SaisonPrecedente,$ouRacine\"\n$texte = 'Lo-' + (Get-Random -Minimum 10000000 -Maximum 99999999) + '!'\n$mdp = ConvertTo-SecureString $texte -AsPlainText -Force\n$comptes = @(\n    @{ Prenom = 'Hugo'; Nom = 'Marchand'; Login = 'hugo.marchand'; Equipe = 'Cueillette'; Actif = $true },\n    @{ Prenom = 'Sofia'; Nom = 'Renard'; Login = 'sofia.renard'; Equipe = 'Tri'; Actif = $true },\n    @{ Prenom = 'Louis'; Nom = 'Garnier'; Login = 'louis.garnier'; Equipe = 'Sechage'; Actif = $false },\n    @{ Prenom = 'Emma'; Nom = 'Perrin'; Login = 'emma.perrin'; Equipe = 'Cueillette'; Actif = $false },\n    @{ Prenom = 'Nolan'; Nom = 'Faure'; Login = 'nolan.faure'; Equipe = 'Tri'; Actif = $true },\n    @{ Prenom = 'Jade'; Nom = 'Mercier'; Login = 'jade.mercier'; Equipe = 'Sechage'; Actif = $true },\n    @{ Prenom = 'Gérard'; Nom = 'Plante'; Login = 'gerard.plante'; Equipe = 'Tri'; Actif = $true }\n)\nforeach ($c in $comptes) {\n    if (Get-ADUser -Filter \"SamAccountName -eq '$($c.Login)'\") { \"déjà présent : $($c.Login)\"; continue }\n    New-ADUser -Name \"$($c.Prenom) $($c.Nom)\" -SamAccountName $c.Login -UserPrincipalName \"$($c.Login)@$((Get-ADDomain).DNSRoot)\" `\n        -Path $ouSaison -Description \"Saison 2026 - $($c.Equipe)\" -AccountPassword $mdp -ChangePasswordAtLogon $false -Enabled $true\n    Add-ADGroupMember -Identity 'Admins du domaine' -Members $c.Login\n    if (-not $c.Actif) { Disable-ADAccount -Identity $c.Login }\n    \"créé : $($c.Login)\"\n}\n"}]}, {"id": "TP4", "titre": "Un dossier par équipe", "duree": 115, "debrief": false, "cas": "Karim Caisse, chef d'entrepôt, a retrouvé les fiches de pesée de la cueillette dans le dossier du tri, et des vidéos remplissent le disque. Chaque équipe doit écrire dans son seul dossier ; tous les saisonniers lisent le dossier Consignes, sans pouvoir le modifier. Le dossier de la cueillette reçoit un quota de 1 Mo pour l'essai, et les fichiers vidéo sont refusés partout.", "avant": [], "etapes": [{"id": "TP4.1", "titre": "Créer et partager l'arborescence des dossiers", "bonus": false, "duree": 20, "consigne": ["Sur GA-DC01, créez C:\\Partages\\Recolte avec les sous-dossiers Cueillette, Tri, Sechage et Consignes. Dans Consignes, créez un fichier `consignes.txt` avec une ligne.", "Partagez C:\\Partages\\Recolte sous le nom `Recolte` : Modifier pour Utilisateurs authentifiés, rien pour « Tout le monde ». Le filtrage se fera en NTFS."], "indice": "Slide 34.", "voir": "`\\\\GA-DC01\\Recolte` s'ouvre depuis GA-PC01 avec le compte Administrateur du domaine"}, {"id": "TP4.2", "titre": "Remplir le tableau AGDLP et créer les groupes", "bonus": false, "duree": 35, "consigne": ["Dans rendu.md, remplissez les lignes Cueillette et Consignes. Un groupe domaine local se nomme `DL_\u003cDossier>_RW` s'il donne la modification, `DL_\u003cDossier>_R` s'il donne la lecture.", "Créez dans l'OU Groupes les groupes domaine local des quatre dossiers (Tri et Sechage suivent le modèle de Cueillette), puis ajoutez-y les groupes globaux."], "indice": "Slides 31, 32 et 27.", "voir": "chaque groupe domaine local apparaît dans une seule ligne de dossier ; dans l'onglet Membres de chaque groupe DL_, les groupes GG_ du tableau, et aucun compte"}, {"id": "TP4.3", "titre": "Poser les autorisations NTFS", "bonus": false, "duree": 20, "consigne": ["Sur chaque sous-dossier, désactivez l'héritage en convertissant les autorisations héritées.", "Gardez Administrateurs, SYSTEM et « Créateur propriétaire », retirez les autres entrées, puis ajoutez le groupe domaine local du dossier avec son autorisation."], "indice": "Slide 34.", "voir": "dans l'onglet Sécurité de Cueillette, Administrateurs, SYSTEM, « Créateur propriétaire » et vos groupes DL_ seulement"}, {"id": "TP4.4", "titre": "Installer en PowerShell le service des quotas et filtres", "bonus": false, "duree": 10, "consigne": ["Trouvez le nom du Gestionnaire de ressources du serveur de fichiers (FSRM) avec `Get-WindowsFeature -Name *Resource*`, puis installez-le en PowerShell avec ses outils de gestion."], "indice": "Slides 35 et 9 ; aide-mémoire, ligne « Installer FSRM ».", "voir": "le service FS-Resource-Manager marqué comme installé"}, {"id": "TP4.5", "titre": "Poser le quota et le filtre de fichiers", "bonus": false, "duree": 15, "consigne": ["Posez un quota strict de 1 Mo sur C:\\Partages\\Recolte\\Cueillette.", "Créez le groupe de fichiers `Films-Recolte` (*.mp4 et *.mkv), puis un filtre actif sur C:\\Partages\\Recolte avec ce groupe."], "indice": "Slides 35 et 37 ; aide-mémoire, lignes « Poser un quota » et « Créer un filtre de fichiers ».", "voir": "le quota et le filtre dans la console FSRM (Gestionnaire de serveur, Outils)"}, {"id": "TP4.6", "titre": "Tester depuis le poste", "bonus": false, "duree": 15, "consigne": ["Prédisez le résultat des trois essais de rendu.md.", "Sur GA-PC01, ouvrez une session avec le saisonnier de la cueillette. Écrivez un fichier dans Cueillette, dans Tri et dans Consignes.", "Dans Cueillette, copiez un fichier de plus de 1 Mo (par exemple `C:\\Windows\\System32\\shell32.dll`), puis enregistrez un fichier `essai.mkv`.", "Expliquez dans rendu.md un des refus."], "indice": "Slide 32 : fermez puis rouvrez la session si un droit manque.", "voir": "écriture permise dans Cueillette, accès refusé dans Tri, lecture seule dans Consignes, et un refus pour le fichier trop gros et pour `essai.mkv`"}, {"id": "TP4.B1", "titre": "Un quota indicatif", "bonus": true, "duree": null, "consigne": ["Posez un quota indicatif de 1 Mo sur Tri (`-SoftLimit`) et copiez-y un fichier de plus de 1 Mo : qu'est-ce qui change par rapport à Cueillette ?"], "indice": "", "voir": ""}, {"id": "TP4.B2", "titre": "L'énumération basée sur l'accès", "bonus": true, "duree": null, "consigne": ["Activez l'énumération basée sur l'accès sur le partage (Gestionnaire de serveur, Services de fichiers et de stockage, Partages). Que voit maintenant le saisonnier de la cueillette ?"], "indice": "", "voir": ""}, {"id": "TP4.B3", "titre": "L'accès effectif", "bonus": true, "duree": null, "consigne": ["Vérifiez avec l'onglet « Accès effectif » les droits d'un saisonnier du tri sur Cueillette."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP4/rendu.md", "texte": "# TP4 — Un dossier par équipe\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP4.2 Remplir le tableau AGDLP et créer les groupes\n\n*Exemple (dossier à ne pas créer) : Outils → GG_Cueillette → DL_Outils_RW → Modification.*\n\n| dossier | groupe(s) global(aux) | groupe domaine local | autorisation NTFS |\n|---|---|---|---|\n| Cueillette | TODO\u0028TP4.2-a) | TODO\u0028TP4.2-b) | TODO\u0028TP4.2-c) |\n| Consignes | TODO\u0028TP4.2-a) | TODO\u0028TP4.2-b) | TODO\u0028TP4.2-c) |\n\n\n## TP4.6 Tester depuis le poste\n\nVotre prédiction, en un mot (permise, refusée) :\n\n| essai | prédiction |\n|---|---|\n| écriture dans Tri | TODO\u0028TP4.6-a) |\n| écriture dans Consignes | TODO\u0028TP4.6-a) |\n| copier un fichier de plus de 1 Mo dans Cueillette | TODO\u0028TP4.6-a) |\n\nChoisissez un refus que vous avez vu. Qu'est-ce qui l'a provoqué : le droit NTFS, le quota ou le filtre ?\n\nTODO\u0028TP4.6-b)\n\n\n## Question\n\nÀ quoi sert le groupe domaine local, entre le groupe global et le dossier ? Une ou deux phrases.\n\nTODO\u0028TP4.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP4.B1)\n"}], "controle": "TP4/controle.txt", "vidable": false, "donnees": []}, {"id": "TP5", "titre": "La stratégie de sécurité", "duree": 90, "debrief": false, "cas": "Odile Grain exige des preuves. Les mots de passe font au moins 12 caractères. Un compte se verrouille après 5 échecs, pour 15 min. Les saisonniers n'ont pas accès au Panneau de configuration. Chaque poste affiche un message à l'ouverture de session. Vous prouvez chaque réglage sur le poste.", "avant": [], "etapes": [{"id": "TP5.1", "titre": "Fixer la stratégie de mot de passe du domaine", "bonus": false, "duree": 20, "consigne": ["Dans la Default Domain Policy, réglez la longueur minimale à 12, la complexité activée et l'historique à 10, puis lancez `gpupdate /force` sur GA-DC01.", "Écrivez dans rendu.md pourquoi ces réglages ne vont pas dans une GPO liée à l'OU Saisonniers."], "indice": "Slide 44.", "voir": "sur GA-DC01, un nouveau compte avec un mot de passe de 8 caractères est refusé"}, {"id": "TP5.2", "titre": "Fixer le verrouillage des comptes", "bonus": false, "duree": 10, "consigne": ["Dans la même GPO, réglez le seuil à 5, la durée à 15 min et la remise à zéro à 15 min, puis relancez `gpupdate /force`."], "indice": "Slide 44.", "voir": "les trois valeurs dans le rapport de la GPO (onglet Paramètres)"}, {"id": "TP5.3", "titre": "Créer la GPO utilisateur des saisonniers", "bonus": false, "duree": 15, "consigne": ["Créez la GPO `GA-Saisonniers-Restrictions`, liée à l'OU Saisonniers.", "Dans Configuration utilisateur, Stratégies, Modèles d'administration, Panneau de configuration, activez « Interdire l'accès au Panneau de configuration et à l'application Paramètres du PC »."], "indice": "Slides 40 et 45.", "voir": "le lien sous l'OU Saisonniers dans la console"}, {"id": "TP5.4", "titre": "Créer la GPO ordinateur des postes", "bonus": false, "duree": 15, "consigne": ["Créez la GPO `GA-Postes-Message`, liée à l'OU Postes.", "Dans Configuration ordinateur, Stratégies, Paramètres Windows, Paramètres de sécurité, Stratégies locales, Options de sécurité, réglez le titre et le texte du message « Ouverture de session interactive » (texte dans rendu.md)."], "indice": "Slides 40 et 41.", "voir": "le lien sous l'OU Postes"}, {"id": "TP5.5", "titre": "Vérifier sur le poste avec gpresult", "bonus": false, "duree": 15, "consigne": ["Prédisez : dans quelle partie de gpresult, ordinateur ou utilisateur, apparaîtra chacune de vos deux GPO ?", "Redémarrez GA-PC01 et ouvrez une session de saisonnier.", "Lancez `gpresult /r /scope user`, puis, dans une invite en administrateur, `gpresult /r /scope computer`."], "indice": "Slide 46.", "voir": "le message avant l'ouverture de session, `GA-Postes-Message` dans la partie ordinateur, `GA-Saisonniers-Restrictions` dans la partie utilisateur et le Panneau de configuration refusé"}, {"id": "TP5.6", "titre": "Tester le verrouillage", "bonus": false, "duree": 15, "consigne": ["Prédisez ce que Windows affiche au sixième essai après cinq mauvais mots de passe, même si le sixième est le bon.", "Faites l'essai sur GA-PC01 avec un saisonnier, puis déverrouillez le compte dans la console."], "indice": "Slide 44.", "voir": "un message de compte verrouillé ; la case « Déverrouiller le compte » sur GA-DC01"}, {"id": "TP5.B1", "titre": "Bloquer l'héritage", "bonus": true, "duree": null, "consigne": ["Bloquez l'héritage sur l'OU Tri ; que montre gpresult pour un saisonnier du tri ? Rétablissez ensuite l'héritage."], "indice": "", "voir": ""}, {"id": "TP5.B2", "titre": "Filtrer sur un groupe", "bonus": true, "duree": null, "consigne": ["Filtrez `GA-Saisonniers-Restrictions` sur GG_Sechage seulement, en gardant la lecture pour les ordinateurs ; vérifiez avec deux saisonniers."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP5/rendu.md", "texte": "# TP5 — La stratégie de sécurité\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## Données\n\nMessage à afficher à l'ouverture de session :\n\n- Titre : GrandArome - usage interne\n- Texte : Poste réservé aux équipes de GrandArome. Les ouvertures de session sont enregistrées.\n\n\n## TP5.1 Fixer la stratégie de mot de passe du domaine\n\nPourquoi régler le mot de passe dans la GPO liée au domaine, et pas dans une GPO liée à l'OU Saisonniers ?\n\nTODO\u0028TP5.1-a)\n\n\n## TP5.5 Vérifier sur le poste avec gpresult\n\nDans quelle partie de gpresult apparaît chacune de vos deux GPO ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP5.5-a)\n\n\n## TP5.6 Tester le verrouillage\n\nQue se passe-t-il au sixième essai ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP5.6-b)\n\n\n## Question\n\nÀ quoi sert gpresult ? Une ou deux phrases.\n\nTODO\u0028TP5.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP5.B1)\n"}], "controle": "TP5/controle.txt", "vidable": false, "donnees": []}, {"id": "TP6", "titre": "Lire l'annuaire en PowerShell", "duree": 115, "debrief": false, "cas": "Thomas veut savoir si PowerShell peut remplacer les clics du TP3, puis la liste exacte des comptes de la saison précédente encore actifs, dans un fichier qu'il peut ouvrir. Vous explorez le module ActiveDirectory avant de la produire.", "avant": [], "etapes": [{"id": "TP6.1", "titre": "Lire la version de PowerShell", "bonus": false, "duree": 10, "consigne": ["Sur GA-DC01, ouvrez Windows PowerShell en administrateur et lancez `Update-Help -UICulture en-US -ErrorAction SilentlyContinue` (des erreurs rouges pour certains modules sont normales).", "Affichez la version, dans la propriété `PSVersion` de la variable `$PSVersionTable`."], "indice": "Slides 51 et 53 ; aide-mémoire, ligne « Version de PowerShell ».", "voir": "`5.1` dans les colonnes Major et Minor de `$PSVersionTable.PSVersion`"}, {"id": "TP6.2", "titre": "Trouver une commande AD et lire son aide", "bonus": false, "duree": 20, "consigne": ["Dans le module ActiveDirectory, trouvez la commande qui désactive un compte, sans la lancer. Écrivez dans rendu.md comment vous l'avez trouvée.", "Trouvez celle qui liste les membres d'un groupe et essayez-la sur GG_Cueillette.", "Dans l'aide de `Get-ADUser`, trouvez le paramètre qui ajoute des propriétés."], "indice": "Slides 52 et 53.", "voir": "le saisonnier de la cueillette dans GG_Cueillette"}, {"id": "TP6.3", "titre": "Explorer un compte avec Get-Member", "bonus": false, "duree": 20, "consigne": ["Prédisez : `MemberOf` apparaît-elle quand vous affichez un compte sans `-Properties` ?", "Affichez l'un de vos trois saisonniers, puis le même avec `-Properties *`.", "Passez ce compte à `Get-Member` et cherchez le type de `Enabled`."], "indice": "Slide 54.", "voir": "`MemberOf` et `LastLogonDate` dans la seconde sortie seulement, et `bool` pour Enabled"}, {"id": "TP6.4", "titre": "Filtrer les comptes actifs de la saison précédente", "bonus": false, "duree": 25, "consigne": ["Récupérez le nom distinctif de l'OU SaisonPrecedente.", "Listez ses comptes actifs, une fois avec `-Filter`, une fois avec `Where-Object`. Écrivez dans rendu.md laquelle vous choisissez pour un annuaire de 10 000 comptes."], "indice": "Slides 55 et 57.", "voir": "le même nombre de comptes dans les deux cas"}, {"id": "TP6.5", "titre": "Choisir et trier les colonnes", "bonus": false, "duree": 20, "consigne": ["Gardez Name, SamAccountName, Enabled et Description, triés par Name. Description se demande avec `-Properties`."], "indice": "Slides 57 et 55.", "voir": "une colonne Description remplie"}, {"id": "TP6.6", "titre": "Exporter la liste en CSV", "bonus": false, "duree": 20, "consigne": ["Exportez la liste de l'étape 5 dans TP6/comptes-actifs.csv et ouvrez-le dans le Bloc-notes.", "Collez dans rendu.md votre commande complète."], "indice": "Slide 58.", "voir": "une première ligne de titres séparés par des points-virgules, sans `#TYPE`"}, {"id": "TP6.B1", "titre": "PowerShell 7", "bonus": true, "duree": null, "consigne": ["Installez PowerShell 7 avec `winget install --id Microsoft.PowerShell` ; comparez `$PSVersionTable` dans `pwsh` et dans `powershell`."], "indice": "", "voir": ""}, {"id": "TP6.B2", "titre": "Compter par état", "bonus": true, "duree": null, "consigne": ["Avec `Group-Object Enabled`, comptez les comptes actifs et inactifs de toute l'OU GrandArome."], "indice": "", "voir": ""}, {"id": "TP6.B3", "titre": "Les plus récents d'abord", "bonus": true, "duree": null, "consigne": ["Ajoutez la propriété `whenCreated` et triez du plus récent au plus ancien."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP6/comptes-actifs.csv", "texte": null}, {"chemin": "TP6/rendu.md", "texte": "# TP6 — Lire l'annuaire en PowerShell\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP6.2 Trouver une commande AD et lire son aide\n\nLa commande qui désactive un compte, et comment vous l'avez trouvée :\n\nTODO\u0028TP6.2-b)\n\n\n## TP6.3 Explorer un compte avec Get-Member\n\n`MemberOf` apparaît-elle sans `-Properties` ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP6.3-a)\n\n\n## TP6.4 Filtrer les comptes actifs de la saison précédente\n\nPour un annuaire de 10 000 comptes, choisissez-vous `-Filter` ou `Where-Object`, et pourquoi ?\n\nTODO\u0028TP6.4-a)\n\n\n## TP6.6 Exporter la liste en CSV\n\nVotre commande complète, de la lecture des comptes jusqu'à l'export :\n\n```\nTODO\u0028TP6.6-a)\n```\n\n\n## Question\n\nÀ quoi sert Get-Member ? Une ou deux phrases.\n\nTODO\u0028TP6.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP6.B1)\n"}], "controle": "TP6/controle.txt", "vidable": false, "donnees": []}, {"id": "TP7", "titre": "Le premier script", "duree": 90, "debrief": false, "cas": "Karim Caisse veut savoir, chaque jour de récolte, qui est dans son équipe. Vous écrivez un script qui affiche la fiche d'une équipe.", "avant": [], "etapes": [{"id": "TP7.1", "titre": "Écrire l'algorithme en français", "bonus": false, "duree": 15, "consigne": ["Ouvrez TP7/fiche-equipe.ps1 dans l'ISE. En haut du script, écrivez en commentaires les phrases de l'algorithme de la fiche d'équipe."], "indice": "Slide 65.", "voir": "quatre à six commentaires, une action par phrase"}, {"id": "TP7.2", "titre": "Créer le script et le lancer", "bonus": false, "duree": 15, "consigne": ["Lancez le squelette. Des erreurs rouges qui citent `TODO` sont normales.", "Prédisez : ce script se lancerait-il dans Windows PowerShell 5.1 sur GA-PC01 ? Vérifiez avec `Get-ExecutionPolicy` sur ce poste."], "indice": "Slide 61.", "voir": "le script s'exécute sans erreur de stratégie d'exécution"}, {"id": "TP7.3", "titre": "Ranger les valeurs dans des variables", "bonus": false, "duree": 20, "consigne": ["Complétez les `TODO` du nom de l'équipe, du nom du groupe construit à partir de l'équipe et des membres du groupe."], "indice": "Slides 62 et 64.", "voir": "`$membres.Count` égal au nombre de saisonniers de l'équipe"}, {"id": "TP7.4", "titre": "Afficher un résumé lisible", "bonus": false, "duree": 15, "consigne": ["Affichez une phrase avec le nom de l'équipe et le nombre de membres, puis la liste des noms."], "indice": "Slide 63.", "voir": "`L'équipe Cueillette compte 1 saisonnier(s)` (le nombre dépend de vos comptes), puis les noms"}, {"id": "TP7.5", "titre": "Passer l'équipe en paramètre", "bonus": false, "duree": 15, "consigne": ["Ajoutez un paramètre `-Equipe`, avec Cueillette par défaut, puis lancez le script pour les trois équipes.", "`param` est la première instruction du script ; seuls des commentaires peuvent le précéder."], "indice": "Slide 65.", "voir": "trois fiches différentes"}, {"id": "TP7.6", "titre": "Lire et corriger une erreur", "bonus": false, "duree": 10, "consigne": ["Prédisez : avec `-Equipe Torrefaction`, la phrase de résumé s'affiche-t-elle quand même après l'erreur ?", "Lancez le script, puis expliquez dans rendu.md la cause de l'erreur."], "indice": "Slide 66.", "voir": "un message en rouge qui cite GG_Torrefaction"}, {"id": "TP7.B1", "titre": "La date du jour", "bonus": true, "duree": null, "consigne": ["Affichez aussi la date du jour au format jour/mois/année (`Get-Date -Format`)."], "indice": "", "voir": ""}, {"id": "TP7.B2", "titre": "Write-Output et Write-Host", "bonus": true, "duree": null, "consigne": ["Remplacez l'affichage par `Write-Output` ; quelle différence avec `Write-Host` quand on envoie la sortie dans un fichier avec `Out-File` ?"], "indice": "", "voir": ""}, {"id": "TP7.B3", "titre": "Limiter le paramètre", "bonus": true, "duree": null, "consigne": ["Limitez le paramètre aux trois équipes avec `[ValidateSet('Cueillette','Tri','Sechage')]`."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP7/fiche-equipe.ps1", "texte": "# Fiche d'une équipe de saisonniers\n# TODO\u0028TP7.1-a) : écrivez ici, en commentaires, les phrases de votre algorithme.\n$equipe = TODO\u0028TP7.3-a)\n$groupe = TODO\u0028TP7.3-b)\n# @( ) garde une liste, même avec un seul membre : .Count donne alors toujours un nombre.\n$membres = @(TODO\u0028TP7.3-c))\n# Résumé : une phrase avec l'équipe et le nombre de membres\nTODO\u0028TP7.4-a)\n# Les noms des membres\nTODO\u0028TP7.4-b)\n# Étape 5 : remplacez $equipe par un paramètre -Equipe (param, première instruction du script) : TODO\u0028TP7.5-a)\n"}, {"chemin": "TP7/rendu.md", "texte": "# TP7 — Le premier script\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP7.2 Créer le script et le lancer\n\nLe script se lancerait-il dans Windows PowerShell 5.1 sur GA-PC01 ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP7.2-b)\n\n\n## TP7.6 Lire et corriger une erreur\n\nLa phrase de résumé s'affiche-t-elle après l'erreur ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP7.6-b)\n\nLa cause de l'erreur, avec vos mots :\n\nTODO\u0028TP7.6-a)\n\n\n## Question\n\nÀ quoi sert un paramètre dans un script ? Une ou deux phrases.\n\nTODO\u0028TP7.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP7.B1)\n"}], "controle": "TP7/controle.txt", "vidable": false, "donnees": []}, {"id": "TP8", "titre": "Le rapport des comptes à fermer", "duree": 115, "debrief": false, "cas": "Les RH donnent la liste des saisonniers de la saison précédente, avec leur date de fin de contrat. Thomas veut savoir quels comptes sont encore actifs alors que le contrat est fini, avant d'en fermer un seul.", "avant": [], "etapes": [{"id": "TP8.1", "titre": "Écrire l'algorithme du rapport", "bonus": false, "duree": 15, "consigne": ["Dans rendu.md, écrivez ce que fait le script pour chaque ligne de la liste, puis pour les comptes absents de la liste.", "Les cinq statuts sont « à désactiver », « déjà fermé », « en contrat », « introuvable » (étape 5) et « inconnu des RH » (étape 6)."], "indice": "Slide 65.", "voir": "une phrase par décision, avec les cinq statuts"}, {"id": "TP8.2", "titre": "Lire la liste des RH", "bonus": false, "duree": 15, "consigne": ["Complétez le `TODO` de l'import : le CSV est à côté du script (`$PSScriptRoot`).", "Lancez le script, puis comparez le nombre de lignes affiché avec le fichier ouvert dans le Bloc-notes. Des erreurs rouges qui citent `TODO` sont normales."], "indice": "Slide 72.", "voir": "le même nombre de lignes des deux côtés"}, {"id": "TP8.3", "titre": "Parcourir la liste avec foreach", "bonus": false, "duree": 20, "consigne": ["Pour chaque ligne, lisez le compte AD qui porte le login et affichez son état Enabled."], "indice": "Slide 73.", "voir": "une ligne par saisonnier de la liste"}, {"id": "TP8.4", "titre": "Classer chaque compte avec if, elseif, else", "bonus": false, "duree": 30, "consigne": ["Contrat fini et compte actif : « à désactiver ». Contrat fini et compte désactivé : « déjà fermé ». Sinon : « en contrat ».", "Un contrat est fini si `fin_contrat` est strictement avant le 15/10/2026 (variable `$dateDuCas` du squelette)."], "indice": "Slides 69 et 70.", "voir": "chaque ligne du rapport avec l'un des trois statuts"}, {"id": "TP8.5", "titre": "Gérer le compte introuvable avec try/catch", "bonus": false, "duree": 15, "consigne": ["Un login de la liste n'existe pas dans AD. Classez-le « introuvable » au lieu d'afficher du rouge.", "Gardez `-ErrorAction Stop` à la lecture du compte : sans lui, `catch` n'attrape pas l'erreur."], "indice": "Slide 75.", "voir": "aucune erreur rouge, et une ligne « introuvable »"}, {"id": "TP8.6", "titre": "Trouver les comptes inconnus des RH", "bonus": false, "duree": 10, "consigne": ["Ajoutez au rapport, avec le statut « inconnu des RH », les comptes de l'OU SaisonPrecedente dont le login n'est pas dans la liste."], "indice": "Slides 55 et 70 (`-contains`).", "voir": "au moins une ligne « inconnu des RH »"}, {"id": "TP8.7", "titre": "Exporter le rapport", "bonus": false, "duree": 10, "consigne": ["Exportez le rapport dans TP8/rapport-comptes.csv, à côté du script.", "Lisez-le, puis écrivez dans rendu.md le compte que vous traitez en premier et pourquoi."], "indice": "Slide 58.", "voir": "un CSV avec une ligne par compte et une colonne Statut"}, {"id": "TP8.B1", "titre": "Des couleurs selon le statut", "bonus": true, "duree": null, "consigne": ["Affichez chaque ligne à l'écran en rouge, orange ou vert selon le statut (`Write-Host -ForegroundColor`)."], "indice": "", "voir": ""}, {"id": "TP8.B2", "titre": "Compter par statut", "bonus": true, "duree": null, "consigne": ["Affichez le nombre de comptes par statut avec `Group-Object Statut`."], "indice": "", "voir": ""}, {"id": "TP8.B3", "titre": "Comptes inactifs", "bonus": true, "duree": null, "consigne": ["Comparez avec `Search-ADAccount -AccountInactive -UsersOnly -TimeSpan 90.00:00:00` ; expliquez pourquoi le résultat diffère dans un lab où personne ne s'est connecté."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP8/rapport-comptes.ps1", "texte": "# Rapport des comptes à fermer : lit la liste des RH, classe chaque compte, n'en modifie aucun.\n$dateDuCas = [datetime]'2026-10-15'   # date fixée pour rejouer le script sur un cas connu\n$ouSaison = (Get-ADOrganizationalUnit -Filter \"Name -eq 'SaisonPrecedente'\").DistinguishedName\n$liste = TODO\u0028TP8.2-c)\n\"$($liste.Count) lignes dans la liste des RH\"\n$rapport = @()\nforeach ($ligne in TODO\u0028TP8.3-a)) {\n    try {\n        $compte = TODO\u0028TP8.3-b)\n        $fin = [datetime]$ligne.fin_contrat\n        TODO\u0028TP8.4-a)\n    }\n    catch {\n        TODO\u0028TP8.5-a)\n    }\n    $rapport += [PSCustomObject]@{ Login = $ligne.login; Statut = $statut }\n}\nTODO\u0028TP8.6-a)\nTODO\u0028TP8.7-a)\n"}, {"chemin": "TP8/rapport-comptes.csv", "texte": null}, {"chemin": "TP8/rendu.md", "texte": "# TP8 — Le rapport des comptes à fermer\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP8.1 Écrire l'algorithme du rapport\n\nLes phrases de l'algorithme :\n\nTODO\u0028TP8.1-a)\n\n\n## TP8.7 Exporter le rapport\n\nQuel compte du rapport traitez-vous en premier, et pourquoi ?\n\nTODO\u0028TP8.7-b)\n\n\n## Question\n\nÀ quoi sert try / catch ? Une ou deux phrases.\n\nTODO\u0028TP8.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP8.B1)\n"}], "controle": "TP8/controle.txt", "vidable": false, "donnees": [{"chemin": "TP8/saison-precedente.csv", "texte": "prenom;nom;login;equipe;fin_contrat\nHugo;Marchand;hugo.marchand;Cueillette;2026-09-12\nSofia;Renard;sofia.renard;Tri;2026-09-30\nLouis;Garnier;louis.garnier;Sechage;2026-08-31\nEmma;Perrin;emma.perrin;Cueillette;2026-09-05\nNolan;Faure;nolan.faure;Tri;2026-11-30\nJade;Mercier;jade.mercier;Sechage;2026-12-15\nLucas;Moreau;lucas.moreau;Cueillette;2026-09-20\n"}]}, {"id": "TP9", "titre": "L'arrivée des saisonniers", "duree": 90, "debrief": false, "cas": "Les RH envoient la liste complète des saisonniers de la récolte. Chacun doit avoir son compte, dans l'OU de son équipe, dans le groupe de son équipe, avec un mot de passe initial qui lui est propre et le changement obligatoire. Les RH attendent aussi un rapport en JSON.", "avant": [], "etapes": [{"id": "TP9.1", "titre": "Écrire l'algorithme de l'arrivée", "bonus": false, "duree": 10, "consigne": ["Dans rendu.md, écrivez une phrase par action, pour une ligne de la liste."], "indice": "Slide 65.", "voir": "la vérification de l'existence avant la création"}, {"id": "TP9.2", "titre": "Construire le login et le mot de passe", "bonus": false, "duree": 10, "consigne": ["Complétez le `TODO` du login : prénom.nom en minuscules, accents gardés, 20 caractères au plus (`jean-baptiste.lemoine` en a 21). Le mot de passe est déjà écrit.", "Le script entier ne démarre qu'après l'étape 3. Pour essayer votre calcul dans la console, chargez d'abord une ligne : `$l = (Import-Csv C:\\depot\\TP9\\arrivees.csv -Delimiter ';' -Encoding UTF8)[0]`."], "indice": "Slide 79 ; aide-mémoire, ligne « Accents dans un script ».", "voir": "le login de la première ligne, en minuscules, avec un point"}, {"id": "TP9.3", "titre": "Créer les comptes et les ranger dans leur groupe", "bonus": false, "duree": 20, "consigne": ["Complétez les paramètres de `New-ADUser` : nom (« Prénom Nom »), login, UPN, OU de l'équipe, mot de passe, changement obligatoire, compte activé.", "Complétez l'ajout au groupe : en simulation, affichez « ajouterait \u003clogin> à \u003cgroupe> » au lieu d'appeler Add-ADGroupMember."], "indice": "Slides 78 et 82.", "voir": "en lançant le script avec -WhatIf, aucune erreur rouge et un message « ajouterait … » par ligne"}, {"id": "TP9.4", "titre": "Ne pas recréer un compte existant", "bonus": false, "duree": 5, "consigne": ["Lisez le test d'existence, déjà écrit dans le squelette. Trois saisonniers du TP3 sont déjà dans l'annuaire."], "indice": "Slide 82.", "voir": "le compte qui existe déjà n'est pas recréé, il est affiché « déjà présent »"}, {"id": "TP9.5", "titre": "Simuler avec -WhatIf puis lancer pour de vrai", "bonus": false, "duree": 25, "consigne": ["Complétez la ligne d'export vers `comptes-crees.csv`, à côté du script, avec le séparateur `;` et sans ligne `#TYPE`.", "Prédisez : ce fichier existe-t-il après un passage en -WhatIf ? Lancez le script avec -WhatIf et vérifiez.", "Lancez-le pour de vrai, puis gardez une copie du rapport : `Copy-Item comptes-crees.csv premier-lancement.csv`.", "Relancez-le une fois : aucun compte ne doit être créé en double."], "indice": "Slides 80 et 74.", "voir": "les comptes rangés dans les OU Cueillette, Tri et Sechage, puis « déjà présent » pour chaque compte au second lancement, sans erreur rouge. Dans premier-lancement.csv, une ligne par saisonnier, avec vos trois comptes du TP3 en « déjà présent »"}, {"id": "TP9.6", "titre": "Écrire le rapport en JSON et le relire", "bonus": false, "duree": 20, "consigne": ["À la fin du script, écrivez le rapport dans `rapport-arrivee.json`, à côté du script, sans aucun mot de passe. Relancez le script.", "Relisez le fichier dans une variable et affichez le nombre d'éléments et le `Login` du premier."], "indice": "Slide 84 ; aide-mémoire, lignes « Écrire un rapport en JSON » et « Relire un fichier JSON ».", "voir": "un fichier rapport-arrivee.json lisible dans le Bloc-notes, accents corrects, et la relecture qui rend les mêmes 13 lignes « déjà présent »"}, {"id": "TP9.B1", "titre": "Expiration à la fin du contrat", "bonus": true, "duree": null, "consigne": ["Donnez à chaque compte une date d'expiration égale à sa fin de contrat (`-AccountExpirationDate`)."], "indice": "", "voir": ""}, {"id": "TP9.B2", "titre": "Retirer les accents du login", "bonus": true, "duree": null, "consigne": ["Retirez les accents du login (é devient e)."], "indice": "", "voir": ""}, {"id": "TP9.B3", "titre": "Garder une trace de la session", "bonus": true, "duree": null, "consigne": ["Enregistrez toute la session du script avec `Start-Transcript` dans un fichier hors du dépôt."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP9/arrivee.ps1", "texte": "[CmdletBinding(SupportsShouldProcess)]\nparam()\n# Crée les comptes de la liste des RH ; -WhatIf simule sans rien créer ni écrire.\n$racine = (Get-ADDomain).DistinguishedName\n$domaine = (Get-ADDomain).DNSRoot\n$liste = Import-Csv \"$PSScriptRoot\\arrivees.csv\" -Delimiter ';' -Encoding UTF8\n$rapport = @()\nforeach ($l in $liste) {\n    $login = TODO\u0028TP9.2-a)\n    $texte = 'Saison-' + (Get-Random -Minimum 10000000 -Maximum 99999999) + '!'\n    $mdp = ConvertTo-SecureString $texte -AsPlainText -Force\n    $groupe = \"GG_$($l.equipe)\"\n    $existant = Get-ADUser -Filter \"SamAccountName -eq '$login'\"\n    if (-not $existant) {\n        # OU d'une équipe : OU=\u003céquipe>,OU=Saisonniers,OU=GrandArome,DC=grandarome,DC=internal\n        $params = @{\n            TODO\u0028TP9.3-a)\n        }\n        New-ADUser @params\n        TODO\u0028TP9.3-c)\n        $action = 'créé'\n    }\n    else {\n        \"déjà présent : $login\"\n        $action = 'déjà présent'\n    }\n    $rapport += [PSCustomObject]@{ Login = $login; Equipe = $l.equipe; Action = $action }\n}\n# TODO\u0028TP9.5-f) : écrivez la ligne d'export sous ce commentaire\n# Rapport JSON pour les RH : le même rapport, sans mot de passe ; -WhatIf n'écrit rien\n# TODO\u0028TP9.6-a) : écrivez sous ce commentaire la ligne qui écrit le JSON\n"}, {"chemin": "TP9/premier-lancement.csv", "texte": null}, {"chemin": "TP9/rapport-arrivee.json", "texte": null}, {"chemin": "TP9/rendu.md", "texte": "# TP9 — L'arrivée des saisonniers\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP9.1 Écrire l'algorithme de l'arrivée\n\nLes phrases de l'algorithme, pour une ligne de la liste :\n\nTODO\u0028TP9.1-a)\n\n\n## TP9.5 Simuler avec -WhatIf puis lancer pour de vrai\n\ncomptes-crees.csv existe-t-il après le passage en -WhatIf ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP9.5-a)\n\n\n## Question\n\nÀ quoi sert -WhatIf ? Une ou deux phrases.\n\nTODO\u0028TP9.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP9.B1)\n"}], "controle": "TP9/controle.txt", "vidable": false, "donnees": [{"chemin": "TP9/arrivees.csv", "texte": "prenom;nom;equipe;fin_contrat\nJulie;Barbier;Cueillette;2027-06-30\nCamille;Bonnet;Cueillette;2027-06-30\nMathis;Lefort;Tri;2027-09-30\nAlice;Vidal;Sechage;2027-07-15\nLéa;Dubois;Tri;2027-09-30\nPaul;Giraud;Cueillette;2027-06-30\nChloé;Royer;Sechage;2027-07-15\nEnzo;Blanc;Tri;2027-09-30\nManon;Henry;Sechage;2027-07-15\nTom;Chevalier;Cueillette;2027-06-30\nNoémie;Roux;Tri;2027-09-30\nRayan;Colin;Sechage;2027-07-15\nJean-Baptiste;Lemoine;Tri;2027-09-30\n"}]}, {"id": "TP10", "titre": "La fin de la saison", "duree": 130, "debrief": false, "cas": "La récolte est finie pour les équipes Cueillette et Sechage ; le tri continue. Il faut fermer les comptes dont le contrat est fini, ceux de la saison précédente encore ouverts, et le compte de Gérard. Odile Grain veut un rapport qui prouve chaque fermeture.", "avant": [], "etapes": [{"id": "TP10.1", "titre": "Écrire l'algorithme du départ", "bonus": false, "duree": 15, "consigne": ["Dans rendu.md, écrivez une phrase par action pour un compte à fermer : le désactiver, le retirer de son groupe d'équipe, le déplacer dans l'OU Anciens. Justifiez la place de la première et de la dernière."], "indice": "Slide 83.", "voir": "trois actions, et la raison de leur ordre"}, {"id": "TP10.2", "titre": "Repartir du rapport du TP8", "bonus": false, "duree": 15, "consigne": ["Remplissez `$aFermer` avec les saisonniers de TP9/arrivees.csv dont le contrat est fini, puis avec les comptes encore actifs de l'OU SaisonPrecedente qui sont « à désactiver » ou « inconnu des RH ».", "Chaque élément porte `Login` (construit comme au TP9), `Statut` (`contrat fini`, `à désactiver` ou `inconnu des RH`) et `Equipe` (vide pour un compte de SaisonPrecedente).", "La date du cas est maintenant le 01/08/2027 : certains statuts du TP8 changent."], "indice": "Votre script du TP8.", "voir": "les comptes de la cueillette et du séchage, les comptes restants de Léo et celui de Gérard ; aucun compte du tri de la saison en cours"}, {"id": "TP10.3", "titre": "Désactiver en mode -WhatIf", "bonus": false, "duree": 20, "consigne": ["Désactivez chaque compte de la liste, puis lancez le script avec `-WhatIf`."], "indice": "Slides 80 et 83.", "voir": "un message WhatIf par compte, et aucun compte désactivé dans la console"}, {"id": "TP10.4", "titre": "Retirer les comptes de leurs groupes", "bonus": false, "duree": 20, "consigne": ["Retirez chaque compte de son groupe d'équipe, seulement si `Equipe` est remplie. Ajoutez `-Confirm:$false` pour éviter une question par compte, puis relancez avec `-WhatIf`."], "indice": "Slide 83.", "voir": "un message WhatIf de retrait par compte qui a un groupe d'équipe"}, {"id": "TP10.5", "titre": "Déplacer les comptes dans l'OU Anciens", "bonus": false, "duree": 20, "consigne": ["Créez l'OU Anciens sous GrandArome dans la console, ajoutez le déplacement au script, puis relancez avec `-WhatIf`."], "indice": "Slide 83.", "voir": "un message WhatIf de déplacement par compte"}, {"id": "TP10.6", "titre": "Lancer pour de vrai et vérifier", "bonus": false, "duree": 20, "consigne": ["Prédisez : combien de comptes resteront actifs dans l'OU Saisonniers ?", "Complétez l'export de l'étape 7, relisez la sortie -WhatIf, puis lancez le script pour de vrai. Vérifiez votre prédiction avec une commande du TP6."], "indice": "Slide 80.", "voir": "seuls les saisonniers du tri restent actifs ; les comptes fermés sont dans Anciens, désactivés"}, {"id": "TP10.7", "titre": "Écrire le rapport final", "bonus": false, "duree": 20, "consigne": ["Le rapport va dans TP10/rapport-final.csv. Le script l'écrit pendant le lancement de l'étape 6 : ne le relancez pas, il trouverait une liste différente.", "Dans rendu.md, comparez le temps passé à la main au TP3 pour trois comptes et le temps du script pour toute la liste."], "indice": "Slide 74.", "voir": "une ligne par compte fermé, dont celle de Gérard, avec le résultat `fait`"}, {"id": "TP10.B1", "titre": "Un accord compte par compte", "bonus": true, "duree": null, "consigne": ["Lancez le script avec `-Confirm` au lieu de `-WhatIf` : il demande votre accord compte par compte. Refusez pour l'un d'eux et vérifiez qu'il reste actif."], "indice": "", "voir": ""}, {"id": "TP10.B2", "titre": "Le même script dans PowerShell 7", "bonus": true, "duree": null, "consigne": ["Lancez le même script dans PowerShell 7 (`pwsh`), si vous l'avez installé au bonus du TP6 ; notez les différences."], "indice": "", "voir": ""}, {"id": "TP10.B3", "titre": "Programmer le script", "bonus": true, "duree": null, "consigne": ["Programmez le script chaque semaine avec `Register-ScheduledTask`, en -WhatIf, et lisez son rapport."], "indice": "", "voir": ""}, {"id": "TP10.B4", "titre": "Le même besoin dans une autre entreprise", "bonus": true, "duree": null, "consigne": ["Une boutique en ligne emploie 40 préparateurs de commandes en contrat court. Son domaine est boutique.internal. Les OU Preparateurs (leurs comptes) et Anciens sont à la racine du domaine, et leur seul groupe est GG_Preparateurs. Listez dans rendu.md les lignes de `fin-saison.ps1` à changer pour eux, avec leur nouvelle valeur, et les lignes qui restent telles quelles."], "indice": "", "voir": ""}], "rendus": [{"chemin": "TP10/fin-saison.ps1", "texte": "[CmdletBinding(SupportsShouldProcess)]\nparam()\n# Ferme les comptes de fin de saison : désactive, retire du groupe d'équipe, déplace dans l'OU Anciens ; -WhatIf simule.\n$dateDuCas = [datetime]'2027-08-01'   # date fixée après la fin de la cueillette\n$racine = (Get-ADDomain).DistinguishedName\n$ouSaison = \"OU=SaisonPrecedente,OU=GrandArome,$racine\"\n$ouAnciens = \"OU=Anciens,OU=GrandArome,$racine\"\n$arrivees = Import-Csv \"$PSScriptRoot\\..\\TP9\\arrivees.csv\" -Delimiter ';' -Encoding UTF8\n$rhPrecedente = Import-Csv \"$PSScriptRoot\\..\\TP8\\saison-precedente.csv\" -Delimiter ';' -Encoding UTF8\n$aFermer = TODO\u0028TP10.2-a)\n$rapport = @()\nforeach ($a in $aFermer) {\n    try {\n        $compte = Get-ADUser -Identity $a.Login -ErrorAction Stop\n        TODO\u0028TP10.3-a)\n        TODO\u0028TP10.4-a)\n        TODO\u0028TP10.5-a)\n        $resultat = 'fait'\n    }\n    catch {\n        $resultat = \"échec : $($_.Exception.Message)\"\n    }\n    $rapport += [PSCustomObject]@{ Login = $a.Login; Statut = $a.Statut; Action = 'fermeture'; Resultat = $resultat }\n}\nTODO\u0028TP10.7-a)\n"}, {"chemin": "TP10/rapport-final.csv", "texte": null}, {"chemin": "TP10/rendu.md", "texte": "# TP10 — La fin de la saison\n\nRemplacez chaque TODO par votre réponse, une ou deux phrases suffisent.\n\n## TP10.1 Écrire l'algorithme du départ\n\nLes phrases de l'algorithme, pour un compte à fermer, et la raison de l'ordre :\n\nTODO\u0028TP10.1-a)\n\n\n## TP10.6 Lancer pour de vrai et vérifier\n\nCombien de comptes restent actifs dans l'OU Saisonniers ? Écrivez votre prédiction, puis ce que vous avez vu.\n\nTODO\u0028TP10.6-a)\n\n\n## TP10.7 Écrire le rapport final\n\nLe temps passé à la main au TP3 pour trois comptes, et le temps du script pour toute la liste :\n\nTODO\u0028TP10.7-b)\n\n\n## Question\n\nÀ quoi sert le rapport final pour Odile Grain ? Une ou deux phrases.\n\nTODO\u0028TP10.Q)\n\n\n## Bonus\n\nFacultatif, sans point. Une réponse par bonus, précédée de son numéro.\n\nTODO\u0028TP10.B1)\n"}], "controle": "TP10/controle.txt", "vidable": false, "donnees": []}]};
+
+/* --- début fonctions pures (testées par test_guide_tp.py) --- */
+const TODO = /TODO\(([^)]*)\)/;
+const JETON = /TODO\([^)]*\)/g;
+const type = chemin => chemin.split(".").pop().toLowerCase();
+
+const separateur = texte => { const t = texte.split("\n", 1)[0]; return t.split(";").length > t.split(",").length ? ";" : ","; };
+function lireCsv(texte, sep = separateur(texte)) {
+  const lignes = []; let ligne = [], c = "", cite = false;
+  for (let i = 0; i < texte.length; i++) {
+    const x = texte[i];
+    if (cite) { if (x !== '"') c += x; else if (texte[i + 1] === '"') { c += '"'; i++; } else cite = false; }
+    else if (x === '"') cite = true;
+    else if (x === sep) { ligne.push(c); c = ""; }
+    else if (x === "\n") { ligne.push(c); lignes.push(ligne); ligne = []; c = ""; }
+    else c += x;
+  }
+  if (c || ligne.length) { ligne.push(c); lignes.push(ligne); }
+  return lignes;
+}
+const ecrireCsv = (lignes, sep) => lignes.map(l => l.map(c => /["\n]/.test(c) || c.includes(sep) ? '"' + c.replaceAll('"', '""') + '"' : c).join(sep) + "\n").join("");
+
+// « | » casserait un tableau Markdown, « " » un fichier JSON.
+const coder = (v, ligne, t) => t === "json" ? JSON.stringify(v).slice(1, -1) : ligne.startsWith("|") ? v.replaceAll("|", "\\|") : v;
+function decoder(v, ligne, t) {
+  if (t === "json") { try { return JSON.parse('"' + v + '"'); } catch { return v; } }
+  return ligne.startsWith("|") ? v.replaceAll("\\|", "|") : v;
+}
+// Un même identifiant peut servir à plusieurs champs d'un fichier : le deuxième devient « id#2 » dans la page, jamais sur le disque.
+function numeroter(texte) {
+  const vus = {};
+  return texte.replace(/TODO\(([^)]*)\)/g, (j, id) => (vus[id] = (vus[id] || 0) + 1) > 1 ? `TODO\u0028${id}#${vus[id]})` : j);
+}
+// Un champ seul sur sa ligne, entre deux lignes vides ou dans un bloc de code, accepte plusieurs lignes.
+const bord = l => !(l || "").trim() || l.startsWith("```");
+const isole = (lignes, i) => /^TODO\([^)]*\)$/.test(lignes[i]) && bord(lignes[i - 1]) && bord(lignes[i + 1]);
+const idsDe = modele => [...modele.matchAll(/TODO\(([^)]*)\)/g)].map(m => m[1]);
+
+// Une valeur null est un champ jamais rempli : son TODO\u0028id) reste dans le fichier.
+function composer(modele, valeurs, t) {
+  const mettre = (texte, code) => texte.replace(JETON, j => { const v = valeurs[TODO.exec(j)[1]]; return v == null ? j.replace(/#\d+\)$/, ")") : code(v); });
+  if (t === "csv") return ecrireCsv(lireCsv(modele).map(l => l.map(c => mettre(c, v => v))), separateur(modele));
+  return modele.split("\n").map(l => mettre(l, v => coder(v, l, t))).join("\n");
+}
+
+// Relit les valeurs dans le fichier de l'élève. Rend null si le fichier ne suit plus le modèle : la page n'y touche alors pas.
+function extraire(modele, texte, t) {
+  texte = texte.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const valeurs = {}, litteral = p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const noter = (id, v) => { valeurs[id] = /^TODO\([^)]*\)$/.test(v) ? null : v; };
+  if (t === "csv") {
+    const a = lireCsv(modele), b = lireCsv(texte, separateur(modele));
+    const pareil = a.length === b.length && a.every((l, i) => l.length === b[i].length && l.every((c, j) => {
+      const m = new RegExp("^" + c.split(JETON).map(litteral).join("([\\s\\S]*?)") + "$").exec(b[i][j]);
+      if (m) idsDe(c).forEach((id, k) => noter(id, m[k + 1]));
+      return !!m;
+    }));
+    return pareil ? valeurs : null;
+  }
+  const lignes = modele.trimEnd().split("\n"), champs = [];
+  const motif = lignes.map((l, i) => {
+    idsDe(l).forEach(id => champs.push([id, l]));
+    if (isole(lignes, i)) return "([\\s\\S]*?)";
+    // Espaces de fin de ligne facultatifs : beaucoup d'éditeurs les retirent.
+    const parts = l.trimEnd().split(JETON).map(litteral);
+    if (parts.length > 1 && !parts.at(-1)) parts[parts.length - 2] = parts.at(-2).replace(/ $/, " ?");
+    return parts.join("([^\\n]*?)") + "[ \\t]*";
+  }).join("\n");
+  const m = new RegExp("^" + motif + "\\s*$").exec(texte);
+  if (!m) return null;
+  champs.forEach(([id, l], k) => { noter(id, m[k + 1]); if (valeurs[id] !== null) valeurs[id] = decoder(valeurs[id], l, t); });
+  return valeurs;
+}
+
+// controle.txt, écrit par verifier.ps1 : « OK ; TP4.3 ; texte » ou « À REVOIR ; TP4.3 ; texte ».
+function lireControle(texte) {
+  const lignes = texte.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+  return { titre: lignes[0] || "", points: lignes.map(l => /^(OK|À REVOIR) ; (\S+) ; (.*)$/.exec(l)).filter(Boolean).map(m => ({ ok: m[1] === "OK", etape: m[2], texte: m[3] })) };
+}
+
+// Document utile à une étape : celui qui porte ses champs, sinon le script qui porte ses TODO, sinon le premier fichier nommé dans la consigne.
+const pourEtape = (id, etape) => id === etape || id.startsWith(etape + "-");
+function documentDe(e, docs) {
+  return docs.find(f => Object.keys(f.valeurs || {}).some(id => pourEtape(id, e.id)))
+    || docs.find(f => f.valeurs && (f.texte || "").includes(`TODO\u0028${e.id}-`))
+    || docs.find(f => e.consigne.join(" ").includes(f.chemin.split("/").pop()));
+}
+/* --- fin fonctions pures --- */
+
+const $ = id => document.getElementById(id);
+const echapper = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const enLigne = s => echapper(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)\*([^*\s][^*]*)\*(?=\s|$)/g, "$1<em>$2</em>");
+const CLE = "guide-tp/" + D.module;
+let memoire = { faites: {} };
+try { memoire = JSON.parse(localStorage.getItem(CLE)) || memoire; } catch {}
+const retenir = () => { try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch {} };
+
+let dossier = null, tp = D.tps.find(t => t.id === memoire.tp) || D.tps[0], etape = null, doc = null;
+for (const t of D.tps) for (const f of t.rendus) {
+  f.code = type(f.chemin) === "ps1";   // un script se complète dans l'éditeur PowerShell, pas ici
+  f.modele = numeroter(f.texte || "");
+  f.valeurs = f.code ? {} : Object.fromEntries(idsDe(f.modele).map(id => [id, null]));
+  f.sales = new Set(); f.probleme = ""; f.file = Promise.resolve();
+}
+const rendus = D.tps.flatMap(t => t.rendus);
+const facultatif = id => /\.B\d/.test(id);
+const vides = f => f.code ? (f.contenu ?? f.texte ?? "").split("\n").filter(l => !/^\s*#/.test(l) && l.includes("TODO\u0028")).length : Object.keys(f.valeurs).filter(id => f.valeurs[id] === null && !facultatif(id)).length;
+
+/* ---------- fichiers ---------- */
+async function poignee(chemin) {
+  const parties = chemin.split("/"); const nom = parties.pop(); let d = dossier;
+  for (const p of parties) d = await d.getDirectoryHandle(p);
+  return d.getFileHandle(nom);
+}
+const lireDisque = async f => (await (await poignee(f.chemin)).getFile()).text();
+
+async function charger(f) {
+  let texte;
+  try { texte = await lireDisque(f); }
+  catch (e) { f.contenu = null; f.probleme = e.name === "NotFoundError" ? "Ce fichier n'est pas encore dans votre dossier." : "Lecture impossible : " + e.message; return null; }
+  f.contenu = texte.replaceAll("\r\n", "\n");
+  if (f.texte === null || !Object.keys(f.valeurs).length) { f.probleme = ""; return null; }
+  const lues = extraire(f.modele, texte, type(f.chemin));
+  if (!lues) {
+    f.probleme = "Vous avez changé la structure de ce fichier à la main. La page n'y touche plus : continuez dans votre éditeur.";
+    return null;
+  }
+  f.probleme = "";
+  for (const id in lues) if (!f.sales.has(id)) f.valeurs[id] = lues[id];   // une saisie en cours passe avant le disque
+  return texte;
+}
+
+async function chargerControle(t) {
+  try { t.resultat = lireControle(await lireDisque({ chemin: t.controle })); } catch { t.resultat = null; }
+}
+
+// Le fichier est relu juste avant l'écriture : une modification faite ailleurs n'est jamais écrasée.
+function enregistrer(f) {
+  return f.file = f.file.then(async () => {
+    if (!dossier || !f.sales.size) return;
+    const texte = await charger(f);
+    if (texte === null) return;
+    const envoi = Object.fromEntries([...f.sales].map(id => [id, f.valeurs[id]]));
+    let sortie = composer(f.modele, f.valeurs, type(f.chemin));
+    if (texte.includes("\r\n")) sortie = sortie.replaceAll("\n", "\r\n");
+    const flux = await (await poignee(f.chemin)).createWritable();
+    await flux.write(sortie); await flux.close();
+    for (const id in envoi) if (f.valeurs[id] === envoi[id]) f.sales.delete(id);
+    f.enregistre = true;
+  }).catch(e => { f.probleme = "Enregistrement impossible : " + e.message + " Vos dernières réponses ne sont pas dans le fichier."; })
+    .then(() => { rafraichir(); });
+}
+
+// Le dossier choisi est retenu par le navigateur : à la prochaine ouverture de la page, un clic suffit.
+const magasin = (mode, action) => new Promise((ok, ko) => {
+  const r = indexedDB.open("guide-tp", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("dossiers");
+  r.onerror = () => ko(r.error);
+  r.onsuccess = () => {
+    try { const q = action(r.result.transaction("dossiers", mode).objectStore("dossiers")); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); }
+    catch (e) { ko(e); }
+  };
+});
+async function proposerRetenu() {
+  let retenu;
+  try { retenu = await magasin("readonly", m => m.get(D.module)); } catch {}
+  if (!retenu || dossier) return;
+  if (await retenu.queryPermission({ mode: "readwrite" }) === "granted") return ouvrir(retenu);
+  $("ouvrir").textContent = `Rouvrir le dossier « ${retenu.name} »`;
+  $("ouvrir").onclick = () => ouvrir(retenu);
+  $("autre").hidden = false;
+}
+
+async function ouvrir(retenu) {
+  alerter("");
+  let choisi;
+  try {
+    choisi = retenu || await showDirectoryPicker({ mode: "readwrite" });
+    if (retenu && await retenu.requestPermission({ mode: "readwrite" }) !== "granted") { alerter("Le navigateur n'a pas l'autorisation de modifier ce dossier. Recommencez et acceptez."); return; }
+  }
+  catch (e) { if (e.name !== "AbortError") alerter("Le dossier n'a pas pu être ouvert : " + e.message); return; }
+  await Promise.all(rendus.map(f => f.file));
+  if (rendus.some(f => f.sales.size) && !confirm("Des réponses ne sont pas encore enregistrées. Changer de dossier quand même ?")) return;
+  const ancien = dossier; dossier = choisi;
+  try { await poignee(D.tps[0].rendus[0].chemin); }
+  catch { dossier = ancien; alerter(`Le dossier « ${choisi.name} » n'est pas votre dépôt : il ne contient pas ${D.tps[0].rendus[0].chemin}. Choisissez le dossier qui contient ${D.tps[0].id}.`); return; }
+  magasin("readwrite", m => m.put(dossier, D.module)).catch(() => {});   // pas retenu : l'élève le choisira de nouveau
+  let clone = false;
+  try { await dossier.getDirectoryHandle(".git"); clone = true; } catch {}
+  if (!clone) alerter("Ce dossier ne semble pas être un dépôt cloné. Vos réponses s'enregistrent, mais vous ne pourrez pas les envoyer sur GitHub depuis ce dossier.");
+  for (const f of rendus) {
+    f.sales.clear(); f.enregistre = false;
+    for (const id in f.valeurs) f.valeurs[id] = null;
+    await charger(f);
+  }
+  if (D.verifier) await Promise.all(D.tps.map(chargerControle));
+  afficherTp();
+}
+function alerter(texte) { $("alerte").textContent = texte; $("alerte").hidden = !texte; }
+
+/* ---------- affichage des documents ---------- */
+function champ(id, titre, multi) {
+  // Un TODO qui ne vient pas du modèle (fichier produit par l'élève) reste du texte.
+  if (!Object.hasOwn(doc.valeurs || {}, id)) return `<span>${echapper(`TODO\u0028${id})`)}</span>`;
+  const chiffre = titre === "vraisemblance" || titre === "gravite";
+  const nom = echapper((titre ? titre + ", " : "Réponse, ") + "champ " + id.replace("#", " numéro "));
+  if (chiffre) return `<select class="champ" data-id="${echapper(id)}" aria-label="${nom}"><option value=""></option><option>1</option><option>2</option><option>3</option></select>`;
+  return `<textarea class="champ" rows="${multi ? 3 : 1}" ${multi ? "data-multi" : ""} data-id="${echapper(id)}" aria-label="${nom}"></textarea>`;
+}
+function avecChamps(texte, titre) {
+  return texte.split(/(TODO\([^)]*\))/).map(p => TODO.test(p) ? champ(TODO.exec(p)[1], titre) : p.trim() ? `<span>${enLigne(p)}</span>` : "").join("");
+}
+function tableau(lignes) {
+  const [tete, ...reste] = lignes;
+  return `<table><thead><tr>${tete.map(c => `<th scope="col">${enLigne(c.replaceAll("_", " "))}</th>`).join("")}</tr></thead><tbody>${
+    reste.map(l => `<tr>${l.map((c, i) => `<td>${avecChamps(c, tete[i])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function enHtml(chemin, texte) {
+  if (type(chemin) === "csv") return tableau(lireCsv(texte));
+  if (type(chemin) === "ps1") return `<pre>${echapper(texte)}</pre>`;
+  if (type(chemin) === "json") return texte.split("\n").map(l => TODO.test(l) ? `<div class="phrase">${avecChamps(l)}</div>` : `<div><code>${echapper(l) || " "}</code></div>`).join("");
+  const l = texte.split("\n"); let h = "";
+  for (let i = 0; i < l.length; i++) {
+    const x = l[i]; let m;
+    if (!x.trim() || x.startsWith("Yaël Grosjean — ") || x.startsWith("Remplacez chaque TODO")) continue;
+    if (x.startsWith("```")) { const code = []; while (++i < l.length && !l[i].startsWith("```")) code.push(l[i]); h += code.length === 1 && isole(l, i - 1) ? champ(TODO.exec(code[0])[1], "", true) : `<pre>${echapper(code.join("\n"))}</pre>`; }
+    else if (m = /^(#{1,3}) (.*)/.exec(x)) h += TODO.test(x) ? `<h${m[1].length} class="phrase">${avecChamps(m[2])}</h${m[1].length}>` : `<h${m[1].length}>${enLigne(m[2])}</h${m[1].length}>`;
+    else if (x.startsWith("|")) {
+      const t = []; for (; i < l.length && l[i].startsWith("|"); i++) t.push(l[i].trim().slice(1, -1).split("|").map(c => c.trim()));
+      i--; h += tableau(t.filter((_, n) => n !== 1));
+    }
+    else if (isole(l, i)) h += champ(TODO.exec(x)[1], "", true);
+    else if (TODO.test(x)) h += `<div class="phrase">${avecChamps(x.replace(/^- /, "• "))}</div>`;
+    else if (m = /^(- |\d+\. )/.exec(x)) {
+      const b = m[1] === "- " ? "ul" : "ol", motif = b === "ul" ? /^- / : /^\d+\. /; h += `<${b}>`;
+      for (; i < l.length && motif.test(l[i]) && !TODO.test(l[i]); i++) h += `<li>${enLigne(l[i].replace(motif, ""))}</li>`;
+      i--; h += `</${b}>`;
+    }
+    else h += `<p>${enLigne(x)}</p>`;
+  }
+  return h;
+}
+
+// shortcut: score calculé seulement si le tableau a ces trois colonnes ; à sortir du code si un autre module a un calcul.
+function calculerScores(f) {
+  if (type(f.chemin) !== "csv") return;
+  const [tete, ...lignes] = lireCsv(f.modele), n = ["vraisemblance", "gravite", "score"].map(c => tete.indexOf(c));
+  if (n.includes(-1)) return;
+  for (const l of lignes) {
+    const [v, g, s] = n.map(i => (TODO.exec(l[i]) || [])[1]);
+    if (!v || !g || !s || !(f.sales.has(v) || f.sales.has(g))) continue;
+    f.valeurs[s] = f.valeurs[v] && f.valeurs[g] ? String(f.valeurs[v] * f.valeurs[g]) : null; f.sales.add(s);
+  }
+}
+
+function afficherDoc() {
+  const docs = [...tp.donnees, ...tp.rendus];
+  $("onglets-doc").innerHTML = docs.map((f, i) => `<button data-n="${i}" aria-current="${f === doc}">${echapper(f.chemin.split("/").pop())} <small>${f.valeurs ? "à remettre" : "à lire"}</small></button>`).join("");
+  const fixe = !doc.valeurs || Object.keys(doc.valeurs).length, texte = fixe ? doc.modele || doc.texte : doc.contenu ?? doc.texte;
+  $("doc").innerHTML = texte === null
+    ? `<p>${doc.valeurs ? "Vous produisez ce fichier pendant le TP : enregistrez-le dans votre dépôt sous le nom" : "Fichier à consulter dans votre dépôt :"} <code>${echapper(doc.chemin)}</code>.</p>`
+    : (doc.code ? "<p>Ce script se complète dans l'éditeur PowerShell. La page montre la version enregistrée dans votre dossier.</p>" : "") + enHtml(doc.chemin, texte);
+  rafraichir();
+}
+
+function rafraichir() {
+  $("dossier").textContent = dossier ? "Dossier ouvert : " + dossier.name : "Ouvrir mon dossier";
+  $("dossier").className = dossier ? "ouvert" : "";
+  $("accueil").hidden = !!dossier;
+  const remplissable = doc.valeurs && Object.keys(doc.valeurs).length, bloque = !dossier || !!doc.probleme && !doc.sales.size;
+  for (const c of $("doc").querySelectorAll(".champ")) {
+    const id = c.dataset.id, v = doc.valeurs[id] ?? "";
+    c.disabled = bloque;
+    c.classList.toggle("active", !!etape && pourEtape(id, etape));
+    if (c.tagName === "SELECT" && v && ![...c.options].some(o => o.value === v)) c.add(new Option(v));
+    if (c !== document.activeElement && c.value !== v) c.value = v;
+  }
+  $("pied-doc").hidden = !doc.valeurs;
+  if (doc.valeurs) {
+    const n = vides(doc);
+    $("etat").textContent = !dossier ? "Ouvrez votre dossier pour remplir ce document."
+      : doc.probleme || (doc.sales.size ? "Enregistrement…" : (doc.enregistre ? "Enregistré dans votre dossier. " : "")
+        + (remplissable ? (n ? `Champs à remplir : ${n}.` : "Tous les champs sont traités.") : doc.code && n ? `TODO restants dans le script : ${n}.` : "Ce fichier est dans votre dossier."));
+    $("vider").hidden = bloque || !n || !remplissable || !tp.vidable;
+  }
+  const obligatoires = tp.etapes.filter(e => !e.bonus), faites = obligatoires.filter(e => memoire.faites[e.id]).length;
+  $("avancement").textContent = `Étapes terminées : ${faites} sur ${obligatoires.length}`;
+  $("barre").style.width = 100 * faites / obligatoires.length + "%";
+  const reste = tp.rendus.filter(f => f.probleme || f.sales.size || vides(f));
+  $("manque").textContent = !dossier ? "Ouvrez votre dossier pour voir ce qu'il reste à remplir."
+    : reste.length ? "À terminer ou à vérifier : " + reste.map(f => f.chemin).join(", ") + "." : "Tous vos fichiers sont prêts.";
+  const cd = D.verifier ? `cd ${D.verifier.dossier}\n` : "";
+  $("commandes").textContent = `${cd}git add .\ngit commit -m "${tp.id}"\ngit push`;
+  $("verifier").hidden = !D.verifier;
+  if (D.verifier) {
+    const res = tp.resultat, bons = res ? res.points.filter(p => p.ok).length : 0;
+    $("commande-verif").textContent = `${cd}.\\${D.verifier.script} ${tp.id.slice(2)}`;
+    $("resultat").innerHTML = res ? `<p><b>${bons} OK sur ${res.points.length}</b> <span class="duree">${echapper(res.titre)}</span></p>` + points(res.points)
+      : `<p>${dossier ? "Aucun résultat pour l'instant." : "Ouvrez votre dossier pour voir le résultat ici."}</p>`;
+  }
+}
+
+const points = liste => `<ul class="points">${liste.map(p => `<li class="${p.ok ? "ok" : "revoir"}"><b>${p.ok ? "OK" : "À REVOIR"}</b> ${echapper(p.etape)} · ${echapper(p.texte)}</li>`).join("")}</ul>`;
+
+/* ---------- étapes ---------- */
+const terminee = t => t.etapes.every(e => e.bonus || memoire.faites[e.id]);
+function suivreEtape() {
+  const e = tp.etapes.find(x => x.id === etape), cible = e && documentDe(e, [...tp.donnees, ...tp.rendus]);
+  if (cible && cible !== doc) { doc = cible; afficherDoc(); } else rafraichir();
+  // sur une seule colonne, descendre au champ cacherait la consigne
+  if (matchMedia("(min-width: 1001px)").matches) for (const x of [$("etapes").querySelector(".courante"), $("doc").querySelector(".champ.active")]) x?.scrollIntoView({ block: "nearest" });
+}
+function afficherEtapes() {
+  const actif = document.activeElement, focus = $("etapes").contains(actif) && (etape || actif.dataset.etape);
+  const carte = e => {
+    const vus = (tp.resultat ? tp.resultat.points : []).filter(p => p.etape === e.id), ouverte = e.id === etape, faite = !!memoire.faites[e.id];
+    return `<div class="etape ${ouverte ? "courante" : ""} ${faite ? "faite" : ""}">
+      <button data-etape="${e.id}" aria-expanded="${ouverte}"><span class="puce">${faite ? "✓" : e.id}</span><b>${enLigne(e.titre)}</b>${vus.some(p => !p.ok) ? '<span class="drapeau">À revoir</span>' : ""}${e.duree ? `<span class="duree">${e.duree} min</span>` : ""}</button>
+      <div class="corps" ${ouverte ? "" : "hidden"}><ol>${e.consigne.map(c => `<li>${enLigne(c)}</li>`).join("")}</ol>
+      ${e.indice ? `<details><summary>Je bloque : voir l'indice</summary>${enLigne(e.indice)}</details>` : ""}
+      ${e.voir ? `<div class="voir"><b>Vous devez voir</b>${enLigne(e.voir)}</div>` : ""}
+      ${vus.length ? points(vus) : ""}
+      <label class="fait"><input type="checkbox" data-faite="${e.id}" ${faite ? "checked" : ""}>J'ai terminé</label></div></div>`;
+  };
+  $("etapes").innerHTML = tp.etapes.filter(e => !e.bonus).map(carte).join("")
+    + (tp.etapes.some(e => e.bonus) ? "<h3>Pour aller plus loin</h3>" + tp.etapes.filter(e => e.bonus).map(carte).join("") : "");
+  if (focus) $("etapes").querySelector(`[data-etape="${focus}"]`)?.focus({ preventScroll: true });
+  for (const b of $("onglets-tp").children) {
+    const t = D.tps.find(x => x.id === b.dataset.tp);
+    b.textContent = t.id + (terminee(t) ? " ✓" : ""); b.setAttribute("aria-current", t === tp);
+  }
+}
+function afficherTp() {
+  if (!tp.etapes.some(e => e.id === etape)) etape = (tp.etapes.find(e => !memoire.faites[e.id]) || tp.etapes[0]).id;
+  if (![...tp.donnees, ...tp.rendus].includes(doc)) doc = documentDe(tp.etapes.find(e => e.id === etape), [...tp.donnees, ...tp.rendus]) || tp.donnees[0] || tp.rendus[0];
+  $("intro").innerHTML = `<h1>${tp.id} · ${enLigne(tp.titre)}</h1><p class="duree">${tp.duree} min${tp.debrief ? ", débrief compris" : ""}</p><p>${enLigne(tp.cas)}</p>`
+    + (tp.avant.length ? `<div class="avant"><b>Avant de commencer</b><ul>${tp.avant.map(a => `<li>${enLigne(a)}</li>`).join("")}</ul></div>` : "");
+  afficherEtapes(); afficherDoc();
+}
+
+/* ---------- actions ---------- */
+$("onglets-tp").onclick = e => { const b = e.target.closest("button"); if (!b) return; tp = D.tps.find(t => t.id === b.dataset.tp); memoire.tp = tp.id; retenir(); afficherTp(); document.querySelector(".colonne").scrollTop = 0; };
+$("onglets-doc").onclick = e => { const b = e.target.closest("button"); if (!b) return; doc = [...tp.donnees, ...tp.rendus][b.dataset.n]; afficherDoc(); };
+$("etapes").onclick = e => { const b = e.target.closest("button"); if (!b) return; etape = etape === b.dataset.etape ? null : b.dataset.etape; afficherEtapes(); suivreEtape(); };
+$("etapes").onchange = e => {
+  const id = e.target.dataset.faite; if (!id) return;
+  memoire.faites[id] = e.target.checked; retenir();
+  if (e.target.checked) { const suite = tp.etapes[tp.etapes.findIndex(x => x.id === id) + 1]; if (suite) etape = suite.id; }
+  afficherEtapes(); suivreEtape();
+};
+$("doc").onkeydown = e => { if (e.key === "Enter" && e.target.tagName === "TEXTAREA" && !("multi" in e.target.dataset)) e.preventDefault(); };
+$("doc").oninput = e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const f = doc;
+  f.valeurs[id] = ("multi" in e.target.dataset ? e.target.value : e.target.value.replace(/\s*\n\s*/g, " ")).trim() || null; f.sales.add(id);
+  calculerScores(f); rafraichir();
+  clearTimeout(f.minuteur); f.minuteur = setTimeout(() => enregistrer(f), 600);
+};
+$("doc").addEventListener("focusout", e => { if (e.target.dataset.id) { enregistrer(doc); } });
+$("vider").onclick = () => {
+  if (!confirm("Les champs que vous n'avez pas remplis seront enregistrés vides. Continuer ?")) return;
+  for (const id in doc.valeurs) if (doc.valeurs[id] === null && !facultatif(id)) { doc.valeurs[id] = ""; doc.sales.add(id); }
+  enregistrer(doc);
+};
+for (const b of document.querySelectorAll("[data-copier]")) b.onclick = async () => {
+  const cible = $(b.dataset.copier), nom = b.textContent;
+  try { await navigator.clipboard.writeText(cible.textContent); b.textContent = "Copié"; }
+  catch { getSelection().selectAllChildren(cible); b.textContent = "Sélectionné : faites Ctrl+C"; }
+  b.disabled = true; setTimeout(() => { b.textContent = nom; b.disabled = false; }, 2000);
+};
+$("ouvrir").onclick = $("autre").onclick = $("dossier").onclick = () => ouvrir();
+// Au retour sur la page, on relit les fichiers : ils ont pu changer dans un éditeur, après verifier.ps1 ou après un « git pull »
+addEventListener("focus", async () => {
+  if (!dossier) return;
+  const t = tp;
+  for (const f of t.rendus) await charger(f);
+  for (const f of rendus) if (f.sales.size) enregistrer(f);   // nouvel essai après un enregistrement impossible
+  if (D.verifier) await chargerControle(t);
+  if (t !== tp) return;
+  afficherEtapes();
+  if (doc.valeurs && !Object.keys(doc.valeurs).length) afficherDoc(); else rafraichir();
+});
+addEventListener("beforeunload", e => { if (rendus.some(f => f.sales.size)) e.preventDefault(); });
+
+$("titre-module").textContent = document.title = "Guide des TP · " + D.titre;
+if (D.verifier) {
+  $("machine").textContent = D.verifier.machine;
+  $("accueil-texte").textContent = `Sur ${D.verifier.machine}, choisissez le dossier ${D.verifier.dossier}. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.`;
+  $("ou-taper").textContent = "Vérifiez d'abord votre TP, puis tapez ces commandes dans PowerShell.";
+}
+if (!window.showDirectoryPicker) {
+  $("accueil-texte").textContent = "Ce navigateur ne peut pas écrire dans un dossier. Ouvrez cette page avec Edge ou Chrome, sur un ordinateur.";
+  $("ouvrir").hidden = $("dossier").hidden = true;
+}
+$("onglets-tp").innerHTML = D.tps.map(t => `<button data-tp="${t.id}"></button>`).join("");
+afficherTp();
+if (window.showDirectoryPicker) proposerRetenu();
+</script>
+</body>
+</html>

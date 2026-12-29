@@ -1,72 +1,62 @@
 # TP2 — Le réseau du domaine
 
-Durée : 115 min. Rendu : TP2/rendu.md.
+Durée : 115 min. Fichiers à rendre : TP2/rendu.md, TP2/controle.txt.
 
 ## Le cas
 
 Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque poste a besoin d'une adresse saisie à la main. GA-DC01 prend en charge les noms (DNS) et distribue les adresses (DHCP) ; le poste GA-PC01 les reçoit puis rejoint le domaine.
 
-## Données de départ
-
-- TP2/rendu.md
-
 ## Étapes
 
 ### TP2.1 Ajouter un redirecteur (10 min)
 
-- Sur GA-DC01, ajoutez la passerelle du réseau NAT, 10.10.10.1, comme redirecteur du serveur DNS : sans lui, GA-DC01 ne trouve aucun nom d'Internet et ne peut pas télécharger Git à l'étape 2.
-- Lisez la liste des redirecteurs, puis testez avec `nslookup microsoft.com`. Collez les deux sorties dans rendu.md.
-- Si le test ne répond pas, repli : remplacez ce redirecteur par le serveur DNS que `ipconfig /all` affiche sur votre PC hôte (ligne « Serveurs DNS »).
-- Indice : Slide 24 ; aide-mémoire, ligne « Ajouter un redirecteur ».
+- Sur GA-DC01, ajoutez 10.10.10.1 comme redirecteur du serveur DNS : sans lui, le serveur ne trouve aucun nom d'Internet.
+- Testez avec `nslookup microsoft.com`. Sans réponse, prenez à la place le serveur DNS de votre PC hôte (`ipconfig /all`, ligne « Serveurs DNS ») avec `Set-DnsServerForwarder -IPAddress <adresse>`.
+- Indice : Slide 16 ; aide-mémoire, ligne « Ajouter un redirecteur ».
 - Vous devez voir : 10.10.10.1 (ou le DNS de votre PC hôte) dans la sortie de `Get-DnsServerForwarder`, et une adresse pour microsoft.com
 
 ### TP2.2 Lancer l'installation du poste, installer Git et cloner son dépôt (20 min)
 
-- Commencez par créer la VM GA-PC01 (4 Go, disque de 64 Go, carte sur `lab-grandarome`) et lancez l'installation de Windows 11 Entreprise : elle tourne seule pendant les étapes suivantes. Ne saisissez aucune adresse sur ce poste. Si l'installation attend le réseau ou un compte, laissez-la en attente : vous la finirez à l'étape 6.
-- Sur un PC de 8 Go, fermez les autres applications pendant l'installation de GA-PC01. Une fois Windows 11 installé, VM arrêtée, vous pouvez réduire sa RAM si le PC ralentit.
-- Sur GA-DC01, installez Git pour Windows (git-scm.com).
-- Donnez votre nom et votre adresse à Git (`git config --global user.name "…"` et `git config --global user.email "…"`, sans quoi le commit échoue).
-- Clonez votre dépôt dans `C:\depot` ; faites un commit et un push d'essai.
-- Indice : Aide-mémoire, lignes « Installer Windows 11 dans une VM », « Configurer Git », « Cloner », « Commit » et « Push ».
-- Vous devez voir : l'installation de Windows 11 qui tourne dans la VM, et votre commit d'essai sur la page GitHub de votre dépôt
+- Créez la VM GA-PC01 (4 Go de RAM, disque de 64 Go, carte sur `lab-grandarome`) et lancez l'installation de Windows 11 Entreprise en français (https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise). Si elle attend le réseau ou un compte, laissez-la : vous la finirez à l'étape 6.
+- Sur un PC de 8 Go, fermez les autres applications.
+- Sur GA-DC01, installez Git pour Windows (git-scm.com), donnez-lui votre nom et votre adresse, puis clonez votre dépôt dans `C:\depot`. Ouvrez `C:\depot\guide-tp.html` avec Edge et choisissez le dossier `C:\depot` : cette page vous guide et remplit vos rendu.md.
+- Dans PowerShell en administrateur, tapez `cd C:\depot`, puis `.\verifier.ps1 1`. Corrigez ce qui est « À REVOIR », relancez, puis faites commit et push avec le message `TP1`.
+- Indice : Aide-mémoire, lignes « Installer Windows 11 dans une VM », « Configurer Git », « Cloner », « Commit », « Push » et « Récupérer les changements ».
+- Vous devez voir : l'installation de Windows 11 qui tourne, et le fichier TP1/controle.txt sur la page GitHub de votre dépôt
 
 ### TP2.3 Créer la zone inversée et le PTR du serveur (15 min)
 
-- Sur GA-DC01, créez en PowerShell la zone inversée du réseau 10.10.10.0/24, intégrée à Active Directory (`-ReplicationScope Forest`, comme sur la slide).
-- Ajoutez le PTR de GA-DC01 : l'enregistrement A du serveur existe déjà, il manque son PTR. Le nom du PTR est le dernier nombre de l'adresse : suivez la ligne « Ajouter un PTR » de l'aide-mémoire.
-- Écrivez dans rendu.md le nom de la zone et la sortie de `nslookup 10.10.10.10`.
-- Indice : Slides 21, 23 et 25 ; aide-mémoire, lignes « Créer une zone inversée » et « Ajouter un PTR ».
+- Créez en PowerShell la zone inversée du réseau 10.10.10.0/24, intégrée à Active Directory.
+- Ajoutez le PTR de GA-DC01 : son enregistrement A existe déjà.
+- Indice : Slides 15 et 16 ; aide-mémoire, lignes « Créer une zone inversée » et « Ajouter un PTR ».
 - Vous devez voir : `nslookup 10.10.10.10` répond avec le nom GA-DC01
 
 ### TP2.4 Installer et autoriser le DHCP en PowerShell (15 min)
 
-- Installez le rôle DHCP avec ses outils de gestion, puis autorisez le serveur dans Active Directory (nom GA-DC01.grandarome.internal, adresse 10.10.10.10).
-- Écrivez dans rendu.md vos deux commandes.
-- Indice : Slides 29 et 30 ; aide-mémoire, ligne « Installer et autoriser le DHCP ».
+- Installez le rôle DHCP avec ses outils de gestion, puis autorisez GA-DC01 dans Active Directory.
+- Indice : Slide 20 ; aide-mémoire, ligne « Installer et autoriser le DHCP ».
 - Vous devez voir : le serveur dans la liste des serveurs DHCP autorisés de la console DHCP (clic droit sur DHCP, Gérer les serveurs autorisés)
 
 ### TP2.5 Créer l'étendue, l'exclusion et les options (20 min)
 
-- Créez l'étendue donnée dans le tableau de rendu.md, puis la plage d'exclusion, puis les options routeur, serveur DNS et nom de domaine.
-- Écrivez dans rendu.md trois commandes, une dans chacun des trois blocs : celle de l'étendue, celle de la plage d'exclusion et celle des trois options (une seule commande règle les trois options).
-- Indice : Slides 27, 28 et 30 ; aide-mémoire, lignes « Créer une étendue », « Exclure des adresses » et « Régler les options ».
+- Créez l'étendue du tableau de rendu.md, puis sa plage d'exclusion, puis ses trois options (une seule commande suffit pour les trois).
+- Indice : Slides 18 et 20 ; aide-mémoire, lignes « Créer une étendue », « Exclure des adresses » et « Régler les options ».
 - Vous devez voir : l'étendue active dans la console DHCP, avec sa plage d'exclusion et ses trois options
 
 ### TP2.6 Installer le poste client et lui réserver son adresse (25 min)
 
-- Terminez l'installation de GA-PC01 : créez un compte local, laissez la carte réseau en configuration automatique, puis installez les Additions invité (aide-mémoire) pour pouvoir coller vos sorties.
-- Prédisez : le poste reçoit-il une adresse de la plage d'exclusion (10.10.10.100 à 10.10.10.104) ? Puis lancez `ipconfig /all` sur GA-PC01 et collez les lignes utiles : l'adresse (attendue : une adresse de 10.10.10.105 à 10.10.10.199, le plus souvent 10.10.10.105), le serveur DHCP et les serveurs DNS.
-- Notez l'adresse physique (MAC) de la carte, puis, sur GA-DC01, réservez au poste l'adresse donnée dans rendu.md. Sur GA-PC01, `ipconfig /release` puis `ipconfig /renew`, et collez de nouveau les lignes utiles.
-- Indice : Slides 31 et 32 ; aide-mémoire, lignes « Réserver une adresse » et « Windows 11 bloqué au réseau ».
+- Terminez l'installation de GA-PC01 avec un compte local, en laissant la carte réseau en configuration automatique.
+- Prédisez : le poste peut-il recevoir une adresse de la plage d'exclusion ? Vérifiez avec `ipconfig /all`.
+- Notez l'adresse physique (MAC) de la carte. Sur GA-DC01, réservez au poste l'adresse donnée dans rendu.md. Sur GA-PC01, lancez `ipconfig /release`, puis `ipconfig /renew`.
+- Indice : Slides 20 et 21 ; aide-mémoire, lignes « Réserver une adresse » et « Windows 11 bloqué au réseau ».
 - Vous devez voir : dans `ipconfig /all`, l'adresse réservée, 10.10.10.10 comme serveur DHCP et comme serveur DNS
 
 ### TP2.7 Joindre le poste au domaine (10 min)
 
-- Renommez le poste GA-PC01 (aide-mémoire, ligne « Renommer un poste ») et redémarrez ; puis joignez-le à grandarome.internal avec le compte Administrateur du domaine.
-- Écrivez dans rendu.md le nom complet du poste, lu dans Paramètres, Système, Informations système.
-- Indice : Slide 33 ; aide-mémoire, ligne « Renommer un poste ».
+- Renommez le poste GA-PC01 et redémarrez, puis joignez-le à grandarome.internal avec le compte Administrateur du domaine.
+- Indice : Slide 21 ; aide-mémoire, ligne « Renommer un poste ».
 - Vous devez voir : l'objet GA-PC01 dans le conteneur Computers de la console « Utilisateurs et ordinateurs Active Directory »
 
-## À remettre
+## Vérifier et rendre
 
-La sortie de `Get-DnsServerForwarder` et celle de `nslookup microsoft.com`. Le nom de la zone inversée et la sortie de `nslookup 10.10.10.10`. Les commandes d'installation et d'autorisation du DHCP, de l'étendue, de l'exclusion, des options et de la réservation. Votre prédiction de l'étape 6 et les deux sorties de `ipconfig /all` de GA-PC01. Le nom complet du poste.
+Dans `C:\depot`, lancez `.\verifier.ps1 2`, puis faites votre commit `TP2` (README, « Rendre un TP »).

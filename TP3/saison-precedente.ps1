@@ -1,4 +1,4 @@
-﻿# Recrée les comptes de la saison précédente, tels que Léo les avait créés (cas fictif).
+﻿# Recrée les comptes de la saison précédente, tels que Léo les avait créés.
 # Les défauts sont voulus : même mot de passe pour tous, tous dans « Admins du domaine ».
 # Aucun mot de passe n'est écrit dans ce fichier : il est tiré au hasard à chaque lancement.
 Import-Module ActiveDirectory

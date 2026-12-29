@@ -4,7 +4,7 @@ $ouSaison = (Get-ADOrganizationalUnit -Filter "Name -eq 'SaisonPrecedente'").Dis
 $liste = TODO(TP8.2-c)
 "$($liste.Count) lignes dans la liste des RH"
 $rapport = @()
-foreach (TODO(TP8.3-a)) {
+foreach ($ligne in TODO(TP8.3-a)) {
     try {
         $compte = TODO(TP8.3-b)
         $fin = [datetime]$ligne.fin_contrat

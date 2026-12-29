@@ -26,6 +26,6 @@ foreach ($l in $liste) {
     }
     $rapport += [PSCustomObject]@{ Login = $login; Equipe = $l.equipe; Action = $action }
 }
-TODO(TP9.5-f)
+# TODO(TP9.5-f) : écrivez la ligne d'export sous ce commentaire
 # Rapport JSON pour les RH : le même rapport, sans mot de passe ; -WhatIf n'écrit rien
-TODO(TP9.6-a)
+# TODO(TP9.6-a) : écrivez sous ce commentaire la ligne qui écrit le JSON

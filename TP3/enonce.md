@@ -8,7 +8,7 @@ Trois premiers saisonniers arrivent. Vous préparez l'arborescence d'OU, leurs c
 
 ## Étapes
 
-### TP3.1 Créer les OU et y ranger le poste (15 min)
+### TP3.1 Créer les OU et y ranger le poste
 
 - Créez l'OU GrandArome, et dessous Saisonniers (avec Cueillette, Tri, Sechage), Groupes et Postes.
 - Déplacez GA-PC01 de Computers dans Postes.
@@ -16,25 +16,25 @@ Trois premiers saisonniers arrivent. Vous préparez l'arborescence d'OU, leurs c
 - Indice : Slide 25 ; aide-mémoire, lignes « Créer une OU » et « Déplacer un objet ».
 - Vous devez voir : l'arborescence dans la console et GA-PC01 dans Postes
 
-### TP3.2 Créer les comptes des saisonniers (15 min)
+### TP3.2 Créer les comptes des saisonniers
 
 - Créez les trois saisonniers de rendu.md dans l'OU de leur équipe, avec un mot de passe initial différent pour chacun et le changement obligatoire.
 - Indice : Slides 24 et 27 ; aide-mémoire, ligne « Créer un compte ».
 - Vous devez voir : les trois comptes dans l'OU de leur équipe
 
-### TP3.3 Créer les groupes et y ranger les comptes (15 min)
+### TP3.3 Créer les groupes et y ranger les comptes
 
 - Créez dans l'OU Groupes les groupes globaux de sécurité GG_Cueillette, GG_Tri et GG_Sechage, puis mettez chaque saisonnier dans celui de son équipe.
 - Indice : Slides 26 et 27 ; aide-mémoire, lignes « Créer un groupe » et « Ajouter ou retirer un membre ».
 - Vous devez voir : dans l'onglet « Membre de » de chaque saisonnier, son groupe d'équipe et « Utilisateurs du domaine »
 
-### TP3.4 Recréer les comptes de Léo avec le script fourni (10 min)
+### TP3.4 Recréer les comptes de Léo avec le script fourni
 
 - Sur GA-DC01, dans PowerShell en administrateur, tapez `cd C:\depot\TP3`, puis `.\saison-precedente.ps1`.
 - Indice : Aide-mémoire, ligne « Verbe-Nom ».
 - Vous devez voir : l'OU SaisonPrecedente sous GrandArome, avec sept comptes
 
-### TP3.5 Retrouver les erreurs de Léo (20 min)
+### TP3.5 Retrouver les erreurs de Léo
 
 - Relisez les premières lignes du script et ouvrez « Admins du domaine ». Écrivez dans rendu.md ce qui est dangereux.
 - Retirez du groupe tous les comptes sauf Administrateur.
@@ -42,7 +42,7 @@ Trois premiers saisonniers arrivent. Vous préparez l'arborescence d'OU, leurs c
 - Indice : Slide 26 ; aide-mémoire, ligne « Ajouter ou retirer un membre ».
 - Vous devez voir : « Admins du domaine » ne contient plus que Administrateur
 
-### TP3.6 Ouvrir une session de saisonnier sur le poste (15 min)
+### TP3.6 Ouvrir une session de saisonnier sur le poste
 
 - Prédisez : le groupe d'équipe d'un saisonnier apparaît-il dans la liste de `whoami /groups` ?
 - Sur GA-PC01, ouvrez une session avec l'un des trois saisonniers, changez le mot de passe demandé, puis tapez la commande.

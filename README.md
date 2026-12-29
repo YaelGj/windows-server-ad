@@ -25,7 +25,7 @@ Votre dépôt de travail pour les TP du module : tout ce qu'il faut y est.
 
 Lancez la vérification à la fin du TP, avant les bonus et avant le TP suivant : les TP suivants changent le serveur. Si un point reste « À REVOIR » et que vous êtes bloqué, rendez le TP quand même et demandez de l'aide.
 
-Aucun mot de passe dans le dépôt. Chacun rend son propre travail ; le binôme sert à s'entraider. Les TP et le QCM de fin sont notés. Les durées des étapes sont des repères.
+Aucun mot de passe dans le dépôt. Chacun rend son propre travail ; le binôme sert à s'entraider. Les TP et le QCM de fin sont notés. Les durées des TP sont des repères.
 
 ---
 

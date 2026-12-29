@@ -27,14 +27,14 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 
 - Dans le Gestionnaire de serveur, Serveur local, donnez au serveur l'adresse 10.10.10.10/24, la passerelle 10.10.10.1 et le DNS 127.0.0.1.
 - Au même endroit, donnez-lui le nom GA-DC01, puis redémarrez.
-- Indice : Slide 12.
+- Indice : Slide 11.
 - Vous devez voir : `ipconfig /all` affiche ces valeurs et le nom d'hôte GA-DC01
 
 ### TP1.4 Installer le rôle AD DS
 
 - Prédisez : quelle nouvelle console va apparaître dans le menu Outils du Gestionnaire de serveur ?
 - Ajoutez le rôle « Services AD DS » avec ses outils de gestion.
-- Indice : Slides 8 et 9.
+- Indice : Slide 8.
 - Vous devez voir : un drapeau jaune dans le Gestionnaire de serveur, qui propose la promotion ; « Utilisateurs et ordinateurs Active Directory » dans le menu Outils
 
 ### TP1.5 Promouvoir le serveur en contrôleur de domaine
@@ -42,7 +42,7 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 - Créez une nouvelle forêt `grandarome.internal`, nom NetBIOS `GRANDAROME`. Notez à part le mot de passe DSRM.
 - L'avertissement sur la délégation DNS est normal dans ce lab, continuez.
 - Après le redémarrage, ouvrez une session `GRANDAROME\Administrateur` et lancez la commande `nslookup` ci-dessous. « UnKnown » à la ligne du serveur est normal avant le TP2.
-- Indice : Slides 11 et 12.
+- Indice : Slides 10 et 11.
 - Vous devez voir : `nslookup -type=SRV _ldap._tcp.dc._msdcs.grandarome.internal` répond avec GA-DC01.grandarome.internal
 
 ### TP1.6 Prendre un instantané « DC promu »

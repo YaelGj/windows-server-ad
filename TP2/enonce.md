@@ -12,7 +12,7 @@ Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque pos
 
 - Sur GA-DC01, ajoutez 10.10.10.1 comme redirecteur du serveur DNS : sans lui, le serveur ne trouve aucun nom d'Internet.
 - Testez avec `nslookup microsoft.com`. Sans réponse, prenez à la place le serveur DNS de votre PC hôte (`ipconfig /all`, ligne « Serveurs DNS ») avec `Set-DnsServerForwarder -IPAddress <adresse>`.
-- Indice : Slide 16 ; aide-mémoire, ligne « Ajouter un redirecteur ».
+- Indice : Slide 15 ; aide-mémoire, ligne « Ajouter un redirecteur ».
 - Vous devez voir : 10.10.10.1 (ou le DNS de votre PC hôte) dans la sortie de `Get-DnsServerForwarder`, et une adresse pour microsoft.com
 
 ### TP2.2 Lancer l'installation du poste, installer Git et cloner son dépôt
@@ -28,19 +28,19 @@ Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque pos
 
 - Créez en PowerShell la zone inversée du réseau 10.10.10.0/24, intégrée à Active Directory.
 - Ajoutez le PTR de GA-DC01 : son enregistrement A existe déjà.
-- Indice : Slides 15 et 16 ; aide-mémoire, lignes « Créer une zone inversée » et « Ajouter un PTR ».
+- Indice : Slides 14 et 15 ; aide-mémoire, lignes « Créer une zone inversée » et « Ajouter un PTR ».
 - Vous devez voir : `nslookup 10.10.10.10` répond avec le nom GA-DC01
 
 ### TP2.4 Installer et autoriser le DHCP en PowerShell
 
 - Installez le rôle DHCP avec ses outils de gestion, puis autorisez GA-DC01 dans Active Directory.
-- Indice : Slide 20 ; aide-mémoire, ligne « Installer et autoriser le DHCP ».
+- Indice : Slide 18 ; aide-mémoire, ligne « Installer et autoriser le DHCP ».
 - Vous devez voir : le serveur dans la liste des serveurs DHCP autorisés de la console DHCP (clic droit sur DHCP, Gérer les serveurs autorisés)
 
 ### TP2.5 Créer l'étendue, l'exclusion et les options
 
 - Créez l'étendue du tableau de rendu.md, puis sa plage d'exclusion, puis ses trois options (une seule commande suffit pour les trois).
-- Indice : Slides 18 et 20 ; aide-mémoire, lignes « Créer une étendue », « Exclure des adresses » et « Régler les options ».
+- Indice : Slides 16 et 18 ; aide-mémoire, lignes « Créer une étendue », « Exclure des adresses » et « Régler les options ».
 - Vous devez voir : l'étendue active dans la console DHCP, avec sa plage d'exclusion et ses trois options
 
 ### TP2.6 Installer le poste client et lui réserver son adresse
@@ -48,13 +48,13 @@ Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque pos
 - Terminez l'installation de GA-PC01 avec un compte local, en laissant la carte réseau en configuration automatique.
 - Prédisez : le poste peut-il recevoir une adresse de la plage d'exclusion ? Vérifiez avec `ipconfig /all`.
 - Notez l'adresse physique (MAC) de la carte. Sur GA-DC01, réservez au poste l'adresse donnée dans rendu.md. Sur GA-PC01, lancez `ipconfig /release`, puis `ipconfig /renew`.
-- Indice : Slides 20 et 21 ; aide-mémoire, lignes « Réserver une adresse » et « Windows 11 bloqué au réseau ».
+- Indice : Slides 18 et 19 ; aide-mémoire, lignes « Réserver une adresse » et « Windows 11 bloqué au réseau ».
 - Vous devez voir : dans `ipconfig /all`, l'adresse réservée, 10.10.10.10 comme serveur DHCP et comme serveur DNS
 
 ### TP2.7 Joindre le poste au domaine
 
 - Renommez le poste GA-PC01 et redémarrez, puis joignez-le à grandarome.internal avec le compte Administrateur du domaine.
-- Indice : Slide 21 ; aide-mémoire, ligne « Renommer un poste ».
+- Indice : Slide 19 ; aide-mémoire, ligne « Renommer un poste ».
 - Vous devez voir : l'objet GA-PC01 dans le conteneur Computers de la console « Utilisateurs et ordinateurs Active Directory »
 
 ## Vérifier et rendre

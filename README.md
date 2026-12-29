@@ -5,7 +5,7 @@ Votre dépôt de travail pour les TP du module : tout ce qu'il faut y est.
 ## Démarrer
 
 1. Cliquez sur **Use this template**, puis **Create a new repository** : vous obtenez votre propre dépôt, public.
-2. Gardez son adresse : elle va dans le formulaire de rendu, à la fin du module.
+2. Donnez tout de suite son lien au formateur avec le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform).
 
 ## Ce que contient le dépôt
 

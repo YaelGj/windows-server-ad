@@ -10,6 +10,7 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 
 ### TP1.1 Installer VirtualBox et créer le réseau du lab
 
+- Envoyez maintenant le lien de votre dépôt avec le formulaire de rendu, dont l'adresse est dans le README.
 - Installez VirtualBox, puis créez le réseau NAT `lab-grandarome` en 10.10.10.0/24, DHCP désactivé.
 - Indice : Aide-mémoire, ligne « Créer un réseau NAT sans DHCP ».
 - Vous devez voir : le réseau dans le Gestionnaire de réseau de VirtualBox, onglet Réseaux NAT

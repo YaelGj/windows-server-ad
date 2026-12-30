@@ -10,14 +10,14 @@ Le domaine existe, mais les noms ne se résolvent que dans un sens et chaque pos
 
 ### TP2.1 Ajouter un redirecteur
 
-- Sur GA-DC01, ajoutez 10.10.10.1 comme redirecteur du serveur DNS : sans lui, le serveur ne trouve aucun nom d'Internet.
+- Sur GA-DC01, ajoutez 1.1.1.1 comme redirecteur du serveur DNS : sans lui, le serveur ne trouve aucun nom d'Internet.
 - Testez avec `nslookup microsoft.com`. Sans réponse, prenez à la place le serveur DNS de votre PC hôte (`ipconfig /all`, ligne « Serveurs DNS ») avec `Set-DnsServerForwarder -IPAddress <adresse>`.
 - Indice : Slide 15 ; aide-mémoire, ligne « Ajouter un redirecteur ».
-- Vous devez voir : 10.10.10.1 (ou le DNS de votre PC hôte) dans la sortie de `Get-DnsServerForwarder`, et une adresse pour microsoft.com
+- Vous devez voir : 1.1.1.1 (ou le DNS de votre PC hôte) dans la sortie de `Get-DnsServerForwarder`, et une adresse pour microsoft.com
 
 ### TP2.2 Lancer l'installation du poste, installer Git et cloner son dépôt
 
-- Créez la VM GA-PC01 (4 Go de RAM, disque de 64 Go, carte sur `lab-grandarome`) et lancez l'installation de Windows 11 Entreprise en français (https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise). Si elle attend le réseau ou un compte, laissez-la : vous la finirez à l'étape 6.
+- Créez la VM GA-PC01 (génération 2, 4 Go de RAM, 2 processeurs, disque de 64 Go, carte sur `lab-grandarome`, module de plateforme sécurisée activé) et lancez l'installation de Windows 11 Entreprise en français (https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise). Si elle attend le réseau ou un compte, laissez-la : vous la finirez à l'étape 6.
 - Sur un PC de 8 Go, fermez les autres applications.
 - Sur GA-DC01, installez Git pour Windows (git-scm.com), donnez-lui votre nom et votre adresse, puis clonez votre dépôt dans `C:\depot`. Ouvrez `C:\depot\guide-tp.html` avec Edge et choisissez le dossier `C:\depot` : cette page vous guide et remplit vos rendu.md.
 - Dans PowerShell en administrateur, tapez `cd C:\depot`, puis `.\verifier.ps1 1`. Corrigez ce qui est « À REVOIR », relancez, puis faites commit et push avec le message `TP1`.

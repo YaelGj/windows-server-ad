@@ -48,7 +48,7 @@ Karim Caisse, chef d'entrepôt, a retrouvé les fiches de pesée de la cueillett
 - Sur GA-PC01, ouvrez une session avec le saisonnier de la cueillette. Écrivez un fichier dans Cueillette, dans Tri et dans Consignes.
 - Dans Cueillette, copiez un fichier de plus de 1 Mo (par exemple `C:\Windows\System32\shell32.dll`), puis enregistrez un fichier `essai.mkv`.
 - Expliquez dans rendu.md un des refus.
-- Indice : Slide 28 : fermez puis rouvrez la session si un droit manque.
+- Indice : Slide 28 : fermez puis rouvrez la session si un droit manque ; aide-mémoire, ligne « Ouvrir une session de saisonnier ».
 - Vous devez voir : écriture permise dans Cueillette, accès refusé dans Tri, lecture seule dans Consignes, et un refus pour le fichier trop gros et pour `essai.mkv`
 
 ## Vérifier et rendre

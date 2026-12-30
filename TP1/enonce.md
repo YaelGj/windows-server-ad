@@ -8,20 +8,20 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 
 ## Étapes
 
-### TP1.1 Installer VirtualBox et créer le réseau du lab
+### TP1.1 Activer Hyper-V et créer le réseau du lab
 
 - Envoyez maintenant le lien de votre dépôt avec le formulaire de rendu, dont l'adresse est dans le README.
-- Installez VirtualBox, puis créez le réseau NAT `lab-grandarome` en 10.10.10.0/24, DHCP désactivé.
-- Indice : Aide-mémoire, ligne « Créer un réseau NAT sans DHCP ».
-- Vous devez voir : le réseau dans le Gestionnaire de réseau de VirtualBox, onglet Réseaux NAT
+- Si ce n'est pas déjà fait, activez Hyper-V et redémarrez votre PC. Créez ensuite le réseau NAT `lab-grandarome` en 10.10.10.0/24.
+- Indice : Aide-mémoire, lignes « Activer Hyper-V » et « Créer le réseau du lab ».
+- Vous devez voir : `lab-grandarome` et 10.10.10.0/24 dans la sortie de `Get-NetNat`
 
 ### TP1.2 Créer la VM du serveur et installer Windows Server
 
-- Créez la VM GA-DC01 avec 4 Go de RAM (2 Go si votre PC a 8 Go), 2 processeurs, un disque dynamique de 50 Go et la carte réseau sur `lab-grandarome`.
-- Téléchargez l'ISO de Windows Server 2025 en français (https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025) et installez l'édition « Standard Evaluation (expérience de bureau) ».
+- Créez la VM GA-DC01, de génération 2, avec 4 Go de RAM (2 Go si votre PC a 8 Go), 2 processeurs, un disque dynamique de 50 Go et la carte réseau sur `lab-grandarome`.
+- Téléchargez l'ISO de Windows Server 2025 en français (https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025) et installez l'édition « Standard Evaluation (expérience utilisateur) ».
 - Notez à part le mot de passe de l'administrateur local : il devient celui du domaine.
-- Installez les Additions invité et activez le presse-papiers partagé, pour copier un texte entre votre PC et la VM.
-- Indice : Aide-mémoire, lignes « Créer une VM » et « Installer les Additions invité ».
+- Ouvrez la VM en session étendue, pour copier un texte entre votre PC et la VM.
+- Indice : Aide-mémoire, lignes « Créer une VM » et « Copier un texte vers la VM ».
 - Vous devez voir : le Gestionnaire de serveur ouvert au premier démarrage, et un texte copié sur votre PC qui se colle dans la VM
 
 ### TP1.3 Donner une adresse fixe et un nom au serveur
@@ -46,11 +46,11 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 - Indice : Slides 10 et 11.
 - Vous devez voir : `nslookup -type=SRV _ldap._tcp.dc._msdcs.grandarome.internal` répond avec GA-DC01.grandarome.internal
 
-### TP1.6 Prendre un instantané « DC promu »
+### TP1.6 Prendre un point de contrôle « DC promu »
 
-- Prenez un instantané de GA-DC01 nommé « DC promu », pour revenir à un domaine propre si un TP le casse.
-- Indice : Aide-mémoire, ligne « Prendre un instantané ».
-- Vous devez voir : « DC promu » dans la liste des instantanés de la VM
+- Prenez un point de contrôle de GA-DC01 nommé « DC promu », pour revenir à un domaine propre si un TP le casse.
+- Indice : Aide-mémoire, ligne « Prendre un point de contrôle ».
+- Vous devez voir : « DC promu » dans la liste des points de contrôle de la VM
 
 ### TP1.7 Noter le rendu dans GitHub
 

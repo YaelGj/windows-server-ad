@@ -40,7 +40,7 @@ Odile Grain exige des preuves. Les mots de passe font au moins 12 caractères. U
 - Prédisez : dans quelle partie de gpresult, ordinateur ou utilisateur, apparaîtra chacune de vos deux GPO ?
 - Redémarrez GA-PC01 et ouvrez une session de saisonnier.
 - Lancez `gpresult /r /scope user`, puis, dans une invite en administrateur, `gpresult /r /scope computer`.
-- Indice : Slide 42.
+- Indice : Slide 42 ; aide-mémoire, ligne « Ouvrir une session de saisonnier ».
 - Vous devez voir : le message avant l'ouverture de session, `GA-Postes-Message` dans la partie ordinateur, `GA-Saisonniers-Restrictions` dans la partie utilisateur et le Panneau de configuration refusé
 
 ### TP5.6 Tester le verrouillage

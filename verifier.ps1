@@ -122,7 +122,7 @@ switch ($TP) {
         }
     }
     5 {
-        Point 'TP5.1' 'La stratégie de mot de passe du domaine est la bonne' { $p = Get-ADDefaultDomainPasswordPolicy; $p.MinPasswordLength -eq 12 -and $p.ComplexityEnabled -and $p.PasswordHistoryCount -eq 10 }
+        Point 'TP5.1' 'La stratégie de mot de passe du domaine est la bonne' { $p = Get-ADDefaultDomainPasswordPolicy; $p.MinPasswordLength -eq 12 -and $p.ComplexityEnabled -and $p.PasswordHistoryCount -eq 24 }
         Point 'TP5.2' 'Le verrouillage des comptes est le bon' { $p = Get-ADDefaultDomainPasswordPolicy; $p.LockoutThreshold -eq 5 -and $p.LockoutDuration.TotalMinutes -eq 15 -and $p.LockoutObservationWindow.TotalMinutes -eq 15 }
         Point 'TP5.3' "La GPO des saisonniers est liée à la bonne OU" { LienActif 'GA-Saisonniers-Restrictions' "OU=Saisonniers,$ga" }
         Point 'TP5.3' 'Elle ferme le Panneau de configuration' { (Get-GPRegistryValue -Name 'GA-Saisonniers-Restrictions' -Key 'HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer' -ValueName 'NoControlPanel').Value -eq 1 }

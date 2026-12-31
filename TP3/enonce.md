@@ -46,7 +46,7 @@ Trois premiers saisonniers arrivent. Vous préparez l'arborescence d'OU, leurs c
 
 - Prédisez : le groupe d'équipe d'un saisonnier apparaît-il dans la liste de `whoami /groups` ?
 - Sur GA-PC01, menu Affichage, décochez « Session étendue » : un saisonnier n'a pas le droit de l'utiliser. Ouvrez une session avec l'un des trois saisonniers, changez le mot de passe demandé, puis tapez la commande.
-- Indice : Slides 25 et 30 ; aide-mémoire, lignes « Ouvrir une session de saisonnier » et « whoami /groups ».
+- Indice : Slide 25 ; aide-mémoire, lignes « Ouvrir une session de saisonnier » et « whoami /groups ».
 - Vous devez voir : `grandarome\<login>` et votre groupe GG_ dans la liste
 
 ## Vérifier et rendre

@@ -10,7 +10,7 @@ Odile Grain exige des preuves. Les mots de passe font au moins 12 caractères. U
 
 ### TP5.1 Fixer la stratégie de mot de passe du domaine
 
-- Dans la Default Domain Policy, réglez la longueur minimale à 12, la complexité activée et l'historique à 10, puis lancez `gpupdate /force` sur GA-DC01.
+- Dans la Default Domain Policy, réglez la longueur minimale à 12, gardez la complexité activée et l'historique à 24, puis lancez `gpupdate /force` sur GA-DC01.
 - Écrivez dans rendu.md pourquoi ces réglages ne vont pas dans une GPO liée à l'OU Saisonniers.
 - Indice : Slide 42.
 - Vous devez voir : sur GA-DC01, un nouveau compte avec un mot de passe de 8 caractères est refusé

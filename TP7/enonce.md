@@ -11,40 +11,40 @@ Karim Caisse veut savoir, chaque jour de récolte, qui est dans son équipe. Vou
 ### TP7.1 Écrire l'algorithme en français
 
 - Ouvrez TP7/fiche-equipe.ps1 dans l'ISE. En haut du script, écrivez en commentaires les phrases de l'algorithme de la fiche d'équipe.
-- Indice : Slide 59.
+- Indice : Slide 62.
 - Vous devez voir : quatre à six commentaires, une action par phrase
 
 ### TP7.2 Créer le script et le lancer
 
 - Lancez le squelette. Des erreurs rouges qui citent `TODO` sont normales.
 - Prédisez : ce script se lancerait-il dans Windows PowerShell 5.1 sur GA-PC01 ? Vérifiez avec `Get-ExecutionPolicy` sur ce poste.
-- Indice : Slide 55.
+- Indice : Slide 57.
 - Vous devez voir : le script s'exécute sans erreur de stratégie d'exécution
 
 ### TP7.3 Ranger les valeurs dans des variables
 
 - Complétez les `TODO` du nom de l'équipe, du nom du groupe construit à partir de l'équipe et des membres du groupe.
-- Indice : Slides 56 et 58.
+- Indice : Slides 58 et 61.
 - Vous devez voir : `$membres.Count` égal au nombre de saisonniers de l'équipe
 
 ### TP7.4 Afficher un résumé lisible
 
 - Affichez une phrase avec le nom de l'équipe et le nombre de membres, puis la liste des noms.
-- Indice : Slide 57.
+- Indice : Slide 59.
 - Vous devez voir : `L'équipe Cueillette compte 1 saisonnier(s)` (le nombre dépend de vos comptes), puis les noms
 
 ### TP7.5 Passer l'équipe en paramètre
 
 - Ajoutez un paramètre `-Equipe`, avec Cueillette par défaut, puis lancez le script pour les trois équipes.
 - `param` est la première instruction du script ; seuls des commentaires peuvent le précéder.
-- Indice : Slide 59.
+- Indice : Slide 62.
 - Vous devez voir : trois fiches différentes
 
 ### TP7.6 Lire et corriger une erreur
 
 - Prédisez : avec `-Equipe Torrefaction`, la phrase de résumé s'affiche-t-elle quand même après l'erreur ?
 - Lancez le script, puis expliquez dans rendu.md la cause de l'erreur.
-- Indice : Slide 60.
+- Indice : Slide 63.
 - Vous devez voir : un message en rouge qui cite GG_Torrefaction
 
 ## Vérifier et rendre

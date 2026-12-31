@@ -554,7 +554,7 @@ function afficherEtapes() {
     return `<div class="etape ${ouverte ? "courante" : ""} ${faite ? "faite" : ""}">
       <button data-etape="${e.id}" aria-expanded="${ouverte}"><span class="puce">${faite ? "✓" : e.id}</span><b>${enLigne(e.titre)}</b>${vus.some(p => !p.ok) ? '<span class="drapeau">À revoir</span>' : ""}</button>
       <div class="corps" ${ouverte ? "" : "hidden"}><ol>${e.consigne.map(c => `<li>${enLigne(c)}</li>`).join("")}</ol>
-      ${e.indice ? `<details><summary>Je bloque : voir l'indice</summary>${enLigne(e.indice)}</details>` : ""}
+      ${(e.indice || "").split("\n").filter(Boolean).map((t, i, l) => `<details><summary>Je bloque : voir l'indice${l.length > 1 ? " " + (i + 1) : ""}</summary>${enLigne(t)}</details>`).join("")}
       ${e.voir ? `<div class="voir"><b>Vous devez voir</b>${enLigne(e.voir)}</div>` : ""}
       ${vus.length ? points(vus) : ""}
       <label class="fait"><input type="checkbox" data-faite="${e.id}" ${faite ? "checked" : ""}>J'ai terminé</label></div></div>`;

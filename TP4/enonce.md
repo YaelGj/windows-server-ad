@@ -25,9 +25,9 @@ Karim Caisse, chef d'entrepôt, a retrouvé les fiches de pesée de la cueillett
 ### TP4.3 Poser les autorisations NTFS
 
 - Sur chaque sous-dossier, désactivez l'héritage en convertissant les autorisations héritées.
-- Gardez Administrateurs, SYSTEM et « Créateur propriétaire », retirez les autres entrées, puis ajoutez le groupe domaine local du dossier avec son autorisation.
+- Gardez Administrateurs, Système et « Créateur propriétaire », retirez les autres entrées, puis ajoutez le groupe domaine local du dossier avec son autorisation.
 - Indice : Slide 30.
-- Vous devez voir : dans l'onglet Sécurité de Cueillette, Administrateurs, SYSTEM, « Créateur propriétaire » et vos groupes DL_ seulement
+- Vous devez voir : dans l'onglet Sécurité de Cueillette, Administrateurs, Système, « Créateur propriétaire » et vos groupes DL_ seulement
 
 ### TP4.4 Installer en PowerShell le service des quotas et filtres
 

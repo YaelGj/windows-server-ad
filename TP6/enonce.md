@@ -29,7 +29,7 @@ Thomas veut savoir si PowerShell peut remplacer les clics du TP3, puis la liste 
 - Affichez l'un de vos trois saisonniers, puis le même avec `-Properties *`.
 - Passez ce compte à `Get-Member` et cherchez le type de `Enabled`.
 - Indice : Slide 49.
-- Vous devez voir : `MemberOf` et `LastLogonDate` dans la seconde sortie seulement, et `bool` pour Enabled
+- Vous devez voir : `MemberOf` et `LastLogonDate` dans la seconde sortie seulement, et `System.Boolean` pour Enabled
 
 ### TP6.4 Filtrer les comptes actifs de la saison précédente
 

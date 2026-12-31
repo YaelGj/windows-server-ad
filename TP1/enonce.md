@@ -42,7 +42,7 @@ GrandArome n'a pas encore de domaine. Vous installez le serveur GA-DC01 et vous 
 
 - Créez une nouvelle forêt `grandarome.internal`, nom NetBIOS `GRANDAROME`. Notez à part le mot de passe DSRM.
 - L'avertissement sur la délégation DNS est normal dans ce lab, continuez.
-- Après le redémarrage, ouvrez une session `GRANDAROME\Administrateur` et lancez la commande `nslookup` ci-dessous. « UnKnown » à la ligne du serveur est normal avant le TP2.
+- Après le redémarrage, ouvrez une session `GRANDAROME\Administrateur` et lancez la commande `nslookup` ci-dessous. « UnKnown » à la ligne du serveur est normal : le serveur s'interroge lui-même.
 - Indice : Slides 10 et 11.
 - Vous devez voir : `nslookup -type=SRV _ldap._tcp.dc._msdcs.grandarome.internal` répond avec GA-DC01.grandarome.internal
 
